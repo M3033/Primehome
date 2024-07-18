@@ -55,7 +55,7 @@ export const Cards: React.FC<IData> = ({
                         alt={title}
                         fill
                         className="absolute"
-                        src={image}
+                        src={image || ""}
                       />
                     </div>
                   </div>
