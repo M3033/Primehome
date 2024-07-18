@@ -11,7 +11,7 @@ interface IData {
     option2?: string;
     option3?: string;
     headquarter?: string;
-    image: string;
+    image?: string;
   }[];
   btnTitle?: string;
   btnClassName?: string;
