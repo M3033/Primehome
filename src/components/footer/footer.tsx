@@ -8,13 +8,13 @@ export const Footer = () => {
     <div>
       <div className="px-4 xl:px-20 pt-10 xl:pt-20 pb-10 xl:flex items-center justify-between">
         <div className="">
-          <div className="relative h-10 w-40">
+          <div className="relative w-40 h-10 lg:h-20 lg:w-60">
             <Image
               fill
               alt={"close"}
-              objectFit="cover"
+              objectFit="contain"
               className="absolute"
-              src="/assets/images/logo.webp"
+              src="/assets/images/logo.png"
             />
           </div>
           <div className="flex border px-4 max-w-fit my-4 justify-between items-center gap-4 rounded-md">

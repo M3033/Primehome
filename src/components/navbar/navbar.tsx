@@ -63,7 +63,7 @@ export const NavbarComp = () => {
             alt={"logo"}
             objectFit="contain"
             className="absolute"
-            src="/assets/images/logo.webp"
+            src="/assets/images/logo.png"
           />
         </div>
         <nav className="">

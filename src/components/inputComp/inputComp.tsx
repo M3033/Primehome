@@ -64,7 +64,7 @@ export const Enquiry = () => {
           className="border-none text-black bg-white py-4 outline-none flex-1"
         >
           <option value="Construction and Construction Management">
-            Construction and Construction Management
+            Construction Management
           </option>
           <option value="Real Estate Development">
             Real Estate Development
