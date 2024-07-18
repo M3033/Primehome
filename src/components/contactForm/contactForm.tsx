@@ -1,6 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { InputComp, SelectComp, TextAreaComp } from "../inputComp/inputComp";
+import {
+  Enquiry,
+  HowDidYouHearAboutUs,
+  InputComp,
+  TextAreaComp,
+} from "../inputComp/inputComp";
 import { Button } from "../button/button";
 
 export const ContactForm = () => {
@@ -37,34 +42,27 @@ export const ContactForm = () => {
           label="Enter Phone Number"
           name="phone"
         />
-        <SelectComp
-          optionValues={[{ name: "Services" }]}
-          label="Inquiry Type"
-        />
-        <SelectComp
-          optionValues={[
-            { name: "Services" },
-            { name: "Website" },
-            { name: "Facebook" },
-            { name: " Instagram" },
-            { name: "Twitter" },
-            { name: "Youtube" },
-            { name: "Friend" },
-          ]}
-          label="How Did You Hear About Us?"
-        />
+        <Enquiry />
+        <HowDidYouHearAboutUs />
       </div>
       <TextAreaComp placeholder="Enter your Message here.." name="message" />
       <div className="mx-4 lg:flex items-center justify-between mb-20 mt-10">
         <div className="flex items-center gap-2">
           <div>
-            <input type="checkbox" name="Terms of Use and Privacy" />
+            <input
+              id="checkbox"
+              required
+              type="checkbox"
+              name="Terms of Use and Privacy"
+            />
           </div>
-          <p>I agree with Terms of Use and Privacy Policy</p>
+          <label htmlFor="checkbox">
+            I agree with Terms of Use and Privacy Policy
+          </label>
         </div>
         <Button
           onClick={handleClick}
-          className="my-4 w-full lg:my-0 lg:w-auto"
+          className="my-4 w-full lg:my-0 lg:w-auto hover:!scale-105 !duration-300 ease-out"
           title={loading ? "Loading..." : "Send Your Message"}
         />
       </div>

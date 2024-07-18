@@ -53,23 +53,48 @@ export const TextAreaComp = ({
   );
 };
 
-export const SelectComp = ({
-  label,
-  optionValues = [],
-}: {
-  label?: string;
-  optionValues: any;
-}) => {
+export const Enquiry = () => {
   return (
     <div>
-      <label htmlFor="label">{label}</label>
+      <label htmlFor="label">Enquiry Type</label>
       <div className="flex border px-4 flex-1 w-full my-4 border-black  justify-between items-center gap-4 rounded-md">
-        <select className="border-none text-black bg-white py-4 outline-none flex-1">
-          {optionValues.map(({ name }: { name: string }) => {
-            <option className="text-black" key={name} value={name}>
-              {name}
-            </option>;
-          })}
+        <select
+          required
+          name="How Did You Hear About Us?"
+          className="border-none text-black bg-white py-4 outline-none flex-1"
+        >
+          <option value="Construction and Construction Management">
+            Construction and Construction Management
+          </option>
+          <option value="Real Estate Development">
+            Real Estate Development
+          </option>
+          <option value="Property Management">Property Management</option>
+          <option value="Farming project">Farming project</option>
+        </select>
+      </div>
+    </div>
+  );
+};
+
+export const HowDidYouHearAboutUs = () => {
+  return (
+    <div>
+      <label htmlFor="label">How Did You Hear About Us?</label>
+      <div className="flex border px-4 flex-1 w-full my-4 border-black  justify-between items-center gap-4 rounded-md">
+        <select
+          required
+          name="How Did You Hear About Us?"
+          className="border-none text-black bg-white py-4 outline-none flex-1"
+        >
+          <option value="Facebook">Facebook</option>
+          <option value="Whatsapp">Whatsapp</option>
+          <option value="Instagram">Instagram</option>
+          <option value="Friends">Friends</option>
+          <option value="Twitter">Twitter</option>
+          <option value="Google">Google</option>
+          <option value="Youtube">Youtube</option>
+          <option value="Other">Others</option>
         </select>
       </div>
     </div>

@@ -94,7 +94,7 @@ const ContactScreen = () => {
             {listItems.map(({ id, title, imagePath }) => (
               <div
                 key={id}
-                className="border flex-1 bg-[#1A1A1A] border-[#262626] py-3 h-[9rem] flex flex-col items-center justify-center relative rounded-md"
+                className="border flex-1 bg-[#1A1A1A] border-[#262626] py-3 min-h-[9rem] min-w-[9rem] flex flex-col items-center justify-center relative rounded-md"
               >
                 <Image
                   width={14}
@@ -133,7 +133,7 @@ const ContactScreen = () => {
             title="Discover Our Office Locations"
           />
         </div>
-        <div className="grid grid-cols-3 gap-5 mb-4 lg:mb-8 mx-4 xl:mx-20 xl:w-1/3">
+        <div className="grid  grid-cols-3 gap-2 md:gap-5 mb-4 lg:mb-8 mx-4 xl:mx-20 xl:w-1/3">
           <Button
             onClick={() => setActive("all")}
             title={"All"}
