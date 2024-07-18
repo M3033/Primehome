@@ -1,7 +1,7 @@
 import React from "react";
-import { HomeScreen } from "./home";
 import { Metadata } from "next";
 import { NavbarComp } from "@/components";
+import HomeScreen from "./home/page";
 
 export const metadata: Metadata = {
   title: "Home - Prime Homes",
