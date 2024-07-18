@@ -44,7 +44,7 @@ export const Cards: React.FC<IData> = ({
           }) => (
             <div
               key={id}
-              className="border md:block hidden last:block border-black rounded-md p-5"
+              className="border md:block hidden last:block hover:scale-105 cursor-pointer duration-500 ease-out hover:shadow-lg hover:border-gray-200 border-black rounded-md p-5"
             >
               <div className="text-sm mt-5 mb-3">{headquarter}</div>
               <div>
@@ -72,7 +72,7 @@ export const Cards: React.FC<IData> = ({
                     address
                       ? "gap-6 mt-4 !grid-cols-1 sm:!grid-cols-2"
                       : " md:flex"
-                  } grid grid-cols-2 items-center justify-between gap-2`}
+                  } grid grid-cols-2 items-center justify-between gap-1`}
                 >
                   <p className="border px-2 flex-1 text-center flex items-center justify-center gap-1 border-black rounded-full text-sm py-1">
                     <div className="relative h-3.5 w-3.5">
@@ -126,7 +126,9 @@ export const Cards: React.FC<IData> = ({
                   </div>
                 ) : null}
                 <Button
-                  className={`${address ? "!w-full mt-6" : "w-auto"} self-end`}
+                  className={`${
+                    address ? "!w-full mt-6" : "w-auto"
+                  } self-end hover:!scale-x-105 transition-all ease-linear hover:bg-gray-100 hover:border hover:!text-black duration-300 `}
                   title={address ? "Get Direction" : "Book Property"}
                 />
               </div>

@@ -36,11 +36,11 @@ export const FrequentlyAskedQuestions = ({
           }) => (
             <div
               key={id}
-              className="border hidden md:block last:block border-black rounded-md p-5"
+              className="border shadow hover:scale-105 bg-[#162B6F] text-white duration-300 ease-in-out hidden md:block last:block  rounded-md p-5"
             >
               <div className="pt-5 md:flex-1">
                 <h5 className="font-medium">{title}</h5>
-                <p className="py-2 text-[13px] text-black mt-5">
+                <p className="py-2 text-[13px] text-white mt-5">
                   {description}
                 </p>
               </div>
@@ -48,10 +48,10 @@ export const FrequentlyAskedQuestions = ({
                 <Button
                   hrefLink="/properties"
                   title={col1 ? "Learn More" : "Read More"}
-                  className={`border border-black flex-1 md:w-max  !text-black  my-4 transition duration-300 ease-linear ${
+                  className={`border border-white flex-1  md:w-max  !text-white my-4 transition duration-300 ease-linear ${
                     col1
                       ? "!hover:gray-500 bg-gray-100"
-                      : "hover:bg-black hover:!text-white bg-transparent"
+                      : "hover:bg-black hover:!text-black bg-transparent"
                   }`}
                 />
               </div>

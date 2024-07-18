@@ -37,29 +37,30 @@ export const PropertyValuesComp = ({
             description: string;
             image: string;
           }) => (
-            <div key={id} className="border border-black rounded-md p-5">
+            <div
+              key={id}
+              className="border border-black bg-[#162B6F] text-white hover:text-black hover:bg-gray-100 duration-700 ease-in-out color-white rounded-md p-5 hover:shadow-md hover:border-0"
+            >
               <div className="pt-5">
                 <div className="flex gap-4 items-center">
-                  <div className="relative h-12 w-12">
+                  <div className="relative h-14 w-14">
                     <Image
                       fill
-                      alt={"close"}
+                      alt={title || ""}
                       objectFit="contain"
                       className="absolute"
                       src={image}
                     />
                   </div>
-                  {titleProp ? <h5 className="font-medium">{title}</h5> : null}
+                  {titleProp ? <h5 className="font-medium ">{title}</h5> : null}
                 </div>
-                <p className="py-2 text-[13px] text-black mt-5">
-                  {description}
-                </p>
+                <p className="py-2 text-[13px]  mt-5">{description}</p>
               </div>
             </div>
           )
         )}
         {!cols2 ? (
-          <div className="border  border-black rounded-md p-5 sm:col-span-2">
+          <div className="border hover:shadow-lg shadow-md border-gray-100 duration-500   rounded-md p-5 sm:col-span-2">
             <div className="pt-5">
               <div className="sm:flex gap-4 items-center justify-between">
                 <div className="h-12">
@@ -68,7 +69,10 @@ export const PropertyValuesComp = ({
                     : "Unlock the Value of Your Property Today"}
                 </div>
                 {!construction ? (
-                  <Button title="Learn More" className="!bg-black w-full sm:w-auto" />
+                  <Button
+                    title="Learn More"
+                    className="bg-black hover!text-white w-full sm:w-auto hover:!scale-x-105 transition-all ease-linear hover:bg-gray-100 hover:border hover:!text-black duration-300 "
+                  />
                 ) : null}
               </div>
               <p className="py-2 text-[13px] text-black mt-5">

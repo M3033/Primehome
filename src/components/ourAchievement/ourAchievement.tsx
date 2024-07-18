@@ -23,9 +23,12 @@ const listItems = [
 
 export const OurAchievements = () => {
   return (
-    <div className="grid md:grid-cols-2 lg:flex items-center gap-4 mx-4 xl:mx-20">
+    <div className="grid  md:grid-cols-2 lg:flex items-center gap-4 mx-4 xl:mx-20">
       {listItems.map(({ id, title, description }) => (
-        <div key={id} className="border-8 rounded-lg p-4">
+        <div
+          key={id}
+          className="border-8 hover:scale-105 cursor-pointer duration-500 rounded-lg p-4"
+        >
           <div className="flex items-center border-black">
             <div className="">
               <div>

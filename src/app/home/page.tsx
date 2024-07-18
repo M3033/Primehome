@@ -84,7 +84,7 @@ const question = [
 const HomeScreen = () => {
   return (
     <div className="relative">
-      <div className="relative h-[80vh] sm:h-[50vh] md:h-[60vh] mb-[6.5rem] md:mb-0 xl:h-screen w-full">
+      <div className="relative h-[76.5vh] sm:h-[50vh] md:h-[60vh] mb-[6.5rem] md:mb-0 xl:h-screen w-full">
         <Image
           fill
           alt={"close"}
@@ -108,7 +108,7 @@ const HomeScreen = () => {
             <Button
               title="Learn More"
               hrefLink="/about"
-              className="h-[3.4rem] w-full mb-4 sm:mb-0 sm:w-auto bg-transparent border-white border"
+              className="h-[3.4rem] hover:!scale-x-105 !transition-all !ease-linear hover:!bg-gray-100 hover:!border hover:!text-black !duration-300  w-full mb-4 sm:mb-0 sm:w-auto bg-transparent border-white border"
             />
           </div>
 

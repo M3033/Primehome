@@ -90,7 +90,7 @@ export const Footer = () => {
         <div className="flex items-center justify-center md:justify-start mt-5 md:mt-0 md:gap-4">
           <Link
             href={"https://www.facebook.com/primehomesgm"}
-            className="relative h-16 w-20 md:h-20 md:w-14"
+            className="relative h-16 w-20 md:h-20 md:w-14  hover:scale-110 duration-500 ease-linear"
           >
             <Image
               fill
@@ -102,7 +102,7 @@ export const Footer = () => {
           </Link>
           <Link
             href={"https://www.instagram.com/primehomeltdgm/"}
-            className="relative h-14 w-14 md:h-10 md:w-10"
+            className="relative h-14 w-14 md:h-10 md:w-10  hover:scale-110 duration-500 ease-linear"
           >
             <Image
               fill
@@ -114,7 +114,7 @@ export const Footer = () => {
           </Link>
           <Link
             href={"https://x.com/primehomesltdgm"}
-            className="relative h-16 w-20 md:h-20 md:w-14"
+            className="relative h-16 w-20 md:h-20 md:w-14 hover:scale-110 duration-500 ease-linear"
           >
             <Image
               fill
@@ -126,7 +126,7 @@ export const Footer = () => {
           </Link>
           <Link
             href={"https://youtu.be/z4H_X8jZBBQ?si=BPxFeyThiwAYoFRI"}
-            className="relative h-16 w-20 md:h-20 md:w-14"
+            className="relative h-16 w-20 md:h-20 md:w-14  hover:scale-110 duration-500 ease-linear"
           >
             <Image
               fill

@@ -42,7 +42,7 @@ export const TestimonialsComp = ({
         {data.map(({ id, title, image, description, name }) => (
           <div
             key={id}
-            className="border last:grid hidden sm:grid border-black rounded-md p-5"
+            className="border  hover:-translate-y-[20px] duration-500 last:grid hidden sm:grid border-black rounded-md p-5"
           >
             <div>
               <div className="flex items-center gap-4">

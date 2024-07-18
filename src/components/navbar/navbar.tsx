@@ -156,7 +156,7 @@ export const NavbarComp = () => {
               <Link
                 className={`${
                   current === "/"
-                    ? "text-sm py-2.5 text-[#703BF7]  px-4 rounded-md"
+                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
                 href={"/"}
@@ -169,7 +169,7 @@ export const NavbarComp = () => {
               <Link
                 className={`${
                   current === "/about"
-                    ? "text-sm py-2.5 text-[#703BF7]  px-4 rounded-md"
+                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
                 href={"/about"}
@@ -182,7 +182,7 @@ export const NavbarComp = () => {
               <Link
                 className={`${
                   current === "/properties"
-                    ? "text-sm py-2.5 text-[#703BF7]  px-4 rounded-md"
+                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
                 href={"/properties"}
@@ -195,7 +195,7 @@ export const NavbarComp = () => {
               <Link
                 className={`${
                   current === "/services"
-                    ? "text-sm py-2.5 text-[#703BF7]  px-4 rounded-md"
+                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
                 href={"/services"}
@@ -208,7 +208,7 @@ export const NavbarComp = () => {
               <Link
                 className={`${
                   current === "/contact"
-                    ? "text-sm py-2.5 text-[#703BF7]  px-4 rounded-md"
+                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
                 href={"/contact"}

@@ -26,12 +26,12 @@ const listItems = [
 
 export const ExploreComp = () => {
   return (
-    <div className="border-gray-100 border-y-[10px]">
+    <div className="border-gray-100  border-y-[10px]">
       <div className="grid grid-cols-2 border md:border-none border-black rounded-md p-2 md:grid-cols-3 lg:grid-cols-4 items-center justify-between mx-4 xl:mx-20 my-6 gap-5">
         {listItems.map(({ id, title, imagePath }) => (
           <div
             key={id}
-            className="border flex-1 border-black py-3 h-[9rem] flex flex-col items-center justify-center relative rounded-md"
+            className="border hover:scale-105 duration-500 ease-linear cursor-pointer flex-1 border-black py-3 h-[9rem] flex flex-col items-center justify-center relative rounded-md"
           >
             <Image
               width={14}
@@ -40,7 +40,7 @@ export const ExploreComp = () => {
               className="self-center absolute right-4 top-4 cursor-pointer"
               src="/assets/images/arrow-up.png"
             />
-            <div className="relative w-14 h-14 mt-4">
+            <div className="relative w-16 min-h-16 mt-4">
               <Image
                 fill
                 className="absolute"

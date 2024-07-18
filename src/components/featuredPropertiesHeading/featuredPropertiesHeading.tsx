@@ -6,7 +6,7 @@ import Link from "next/link";
 export const FeaturedPropertiesHeading = ({
   showBtn = true,
   showTitle = true,
-  description = " Explore our handpicked selection of featured properties. Each listing offers a glimpse into exceptional homes and investments  available through Estatein. Click &quot;`View Details&quot;` for  more information.",
+  description = " Explore our handpicked selection of featured properties. Each listing offers a glimpse into exceptional homes and investments  available through Prime Homes. Click &quot;`View Details&quot;` for  more information.",
   title = "Featured Properties",
   titleBtn = "View All Properties",
   descriptionClassName,
@@ -57,7 +57,7 @@ export const FeaturedPropertiesHeading = ({
                 <Button
                   className={` self-end hidden sm:block mb-5 w-max ${
                     whatsapp
-                      ? "bg-[#703BF7] !block my-4 !w-full lg:!w-auto"
+                      ? "bg-[#162B6F] !block my-4 !w-full lg:!w-auto"
                       : "bg-black"
                   }`}
                   title={titleBtn}
@@ -67,7 +67,7 @@ export const FeaturedPropertiesHeading = ({
               <Button
                 className={` self-end hidden sm:block mb-5 w-max ${
                   whatsapp
-                    ? "bg-[#703BF7] !block my-4 !w-full lg:!w-auto"
+                    ? "bg-[#162B6F] !block my-4 !w-full lg:!w-auto"
                     : "bg-black"
                 }`}
                 title={titleBtn}

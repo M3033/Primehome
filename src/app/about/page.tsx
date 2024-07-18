@@ -113,7 +113,7 @@ const AboutUs = () => {
       <div className="w-[80vw]">
         <FeaturedPropertiesHeading
           title="Our Valued Clients"
-          description="At Estatein, we have had the privilege of working with a diverse range of clients across various industries. Here are some of the clients we've had the pleasure of serving"
+          description="At Prime Homes, we have had the privilege of working with a diverse range of clients across various industries. Here are some of the clients we've had the pleasure of serving"
           showBtn={false}
         />
       </div>

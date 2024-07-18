@@ -129,7 +129,7 @@ const ContactScreen = () => {
         />
         <div className="-mt-10 lg:-mt-0">
           <FeaturedPropertiesHeading
-            description="Prime Homes is here to serve you across multiple locations. Whether you're looking to meet our team, discuss real estate opportunities, or simply drop by for a chat, we have offices conveniently located to serve your needs. Explore the categories below to find the Estatein office nearest to you"
+            description="Prime Homes is here to serve you across multiple locations. Whether you're looking to meet our team, discuss real estate opportunities, or simply drop by for a chat, we have offices conveniently located to serve your needs. Explore the categories below to find the Prime Homes office nearest to you"
             title="Discover Our Office Locations"
           />
         </div>

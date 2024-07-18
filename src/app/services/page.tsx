@@ -117,7 +117,7 @@ const investment = [
     id: 1,
     title: "Market Insight",
     description:
-      "OStay ahead of market trends with our expert Market Analysis. We provide in-depth insights into real estate market conditions",
+      "Stay ahead of market trends with our expert Market Analysis. We provide in-depth insights into real estate market conditions",
     image: "/assets/images/i1.png",
   },
   {
@@ -200,16 +200,16 @@ const Services = () => {
             Elevate Your Real Prime Homes Experience
           </h1>
           <p className="text-white py-4 font-medium text-xs sm:text-sm md:text-base">
-            Welcome to Estatein, where your real estate aspirations meet expert
-            guidance. Explore our comprehensive range of services, each designed
-            to cater to your unique needs and dreams.
+            Welcome to Prime Homes, where your real estate aspirations meet
+            expert guidance. Explore our comprehensive range of services, each
+            designed to cater to your unique needs and dreams.
           </p>
         </div>
       </div>
       <ExploreComp />
       <FeaturedPropertiesHeading
         title="Unlock Property Value"
-        description="Selling your property should be a rewarding experience, and at Estatein, we make sure it is. Our Property Selling Service is designed to maximize the value of your property, ensuring you get the best deal possible. Explore the categories below to see how we can help you at every step of your selling journey"
+        description="Selling your property should be a rewarding experience, and at Prime Homes, we make sure it is. Our Property Selling Service is designed to maximize the value of your property, ensuring you get the best deal possible. Explore the categories below to see how we can help you at every step of your selling journey"
         showBtn={false}
       />
       <PropertyValuesComp data={propertyValue} />
@@ -229,7 +229,7 @@ const Services = () => {
         <div>
           <FeaturedPropertiesHeading
             title="Smart Investments, Informed Decisions"
-            description="Building a real estate portfolio requires a strategic approach. Estatein's Investment Advisory Service empowers you to make smart investments and informed decisions."
+            description="Building a real estate portfolio requires a strategic approach. Prime Homes Investment Advisory Service empowers you to make smart investments and informed decisions."
             showBtn={false}
           />
           <div className="pl-0 xl:pl-0">
@@ -244,7 +244,7 @@ const Services = () => {
         <div className="pl-0 xl:pl-0">
           <FeaturedPropertiesHeading
             title="Content Management"
-            description="Building a real estate portfolio requires a strategic approach. Estatein's Investment Advisory Service empowers you to make smart investments and informed decisions."
+            description="Building a real estate portfolio requires a strategic approach. Prime Homes Investment Advisory Service empowers you to make smart investments and informed decisions."
             showBtn={false}
           />
           <div className="pl-0 xl:pl-0">

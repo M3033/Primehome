@@ -12,7 +12,7 @@ export const OurValues = () => {
           showBtn={false}
         />
       </div>
-      <div className="sm:border-8 border border-black sm:border-gray-100 lg:max-w-[50rem] w-full rounded-lg p-8">
+      <div className="sm:border-8 border border-black sm:border-gray-00 lg:max-w-[50rem] w-full rounded-lg p-8">
         <div className="sm:flex items-center gap-6 border-b pb-5 border-black">
           <div className="sm:border-r border-b sm:border-b-0 w-full border-black">
             <div className="flex items-center ">

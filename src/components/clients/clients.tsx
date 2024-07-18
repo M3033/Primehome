@@ -30,10 +30,11 @@ export const Clients = () => {
               <div className="lg:flex items-center justify-between lg:p-10 p-2">
                 <div>
                   <p className="text-gray-600">Since 2019</p>
-                  <h2>ABC Corporation</h2>
+                  <h2>Prime Home</h2>
                 </div>
                 <Button
-                  className="bg-transparent border border-md w-full lg:w-auto my-4 lg:my-0"
+                  hrefLink="/properties"
+                  className="!bg-transparent !transition-all !duration-300 hover:!bg-[#162B6F] border border-md w-full lg:w-auto my-4 lg:my-0"
                   title="Visit Website"
                 />
               </div>
@@ -50,9 +51,9 @@ export const Clients = () => {
                         objectFit="contain"
                       />
                     </div>
-                    Domain
+                    Category
                   </p>
-                  <h2>Luxury Home Development</h2>
+                  <h2>Farming</h2>
                 </div>
                 <div className="flex items-center justify-between w-1/2">
                   <div className="">
@@ -69,7 +70,7 @@ export const Clients = () => {
                       </div>
                       Category
                     </p>
-                    <h2>Luxury Home Development</h2>
+                    <h2>Real Estate Development</h2>
                   </div>
                 </div>
               </div>
@@ -77,7 +78,7 @@ export const Clients = () => {
                 <div className="border rounded-md px-4 m-2 lg:mx-10 lg:my-10 my-5 border-gray-800 py-6">
                   <p className="text-sm text-gray-500">What They Said 🤗</p>
                   <p className="py-2 text-sm">
-                    Estatein&apos;s expertise in finding the perfect office
+                    Prime Homes&apos;s expertise in finding the perfect office
                     space for our expanding operations was invaluable. They
                     truly understand our business needs.
                   </p>
