@@ -68,7 +68,7 @@ export const Footer = () => {
           </div>
           <div className="flex-col flex gap-4">
             <h6 className="text-gray-500">Contact Us</h6>
-            <p>Contact Form</p>
+            <Link href={"/contact"}>Contact Form</Link>
             <p>Our Offices</p>
           </div>
           <div className="flex-col flex gap-4 min-w-max">
