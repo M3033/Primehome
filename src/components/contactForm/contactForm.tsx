@@ -16,7 +16,7 @@ export const ContactForm = () => {
   }, [loading]);
   return (
     <form
-      action="https://formspree.io/f/meqnnplk"
+      action="https://formspree.io/f/xzzpzqle"
       method="POST"
       className="border border-black rounded-md mx-4 xl:mx-20"
     >
