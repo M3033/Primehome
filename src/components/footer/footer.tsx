@@ -14,14 +14,14 @@ export const Footer = () => {
               alt={"close"}
               objectFit="cover"
               className="absolute"
-              src="/assets/images/logo.png"
+              src="/assets/images/logo.webp"
             />
           </div>
           <div className="flex border px-4 max-w-fit my-4 justify-between items-center gap-4 rounded-md">
             <div className="relative h-5 w-5">
               <Image
                 alt={`email`}
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full hidden lg:block object-cover"
                 src="/assets/images/email.png"
                 layout="mail"
                 fill
@@ -36,7 +36,7 @@ export const Footer = () => {
             <div className="relative text-black h-5 w-5">
               <Image
                 alt={`send`}
-                className="absolute w-full h-full object-cover"
+                className="absolute w-full h-full  object-cover"
                 src="/assets/images/send.png"
                 layout="mail"
                 fill
@@ -71,7 +71,7 @@ export const Footer = () => {
             <p>Contact Form</p>
             <p>Our Offices</p>
           </div>
-          <div className="flex-col flex gap-4">
+          <div className="flex-col flex gap-4 min-w-max">
             <h6 className="text-gray-500">Services</h6>
             <p>Valuation Mastery</p>
             <p>Strategic Marketing</p>

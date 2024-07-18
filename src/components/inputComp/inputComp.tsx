@@ -3,9 +3,11 @@ import React from "react";
 export const InputComp = ({
   label,
   placeholder,
+  onChange,
 }: {
   label?: string;
   placeholder?: string;
+  onChange?: any;
 }) => {
   return (
     <div className="">
@@ -14,6 +16,7 @@ export const InputComp = ({
         <input
           type="text"
           required
+          onChange={onChange}
           className="border-none py-4 outline-none flex-1"
           placeholder={placeholder}
         />

@@ -1,12 +1,22 @@
-import React from "react";
+"use client";
+import React, { useState } from "react";
 import { InputComp, SelectComp, TextAreaComp } from "../inputComp/inputComp";
 import { Button } from "../button/button";
 
 export const ContactForm = () => {
+  const [firtName, setFirstName] = useState("");
   return (
-    <div className="border border-black rounded-md mx-4 xl:mx-20">
+    <form
+      action="https://formspree.io/f/meqnnplk"
+      method="POST"
+      className="border border-black rounded-md mx-4 xl:mx-20"
+    >
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-5 lg:justify-between items-center p-4">
-        <InputComp placeholder="Enter First Name" label="First Name" />
+        <InputComp
+          onChange={(text: string) => setFirstName(text)}
+          placeholder="Enter First Name"
+          label="First Name"
+        />
         <InputComp placeholder="Enter Last Name" label="Last Name" />
         <InputComp placeholder="Enter your Email" label="Email" />
         <InputComp placeholder="Phone" label="Enter Phone Number" />
@@ -40,6 +50,6 @@ export const ContactForm = () => {
           title="Send Your Message"
         />
       </div>
-    </div>
+    </form>
   );
 };
