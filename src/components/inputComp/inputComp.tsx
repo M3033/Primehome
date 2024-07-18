@@ -4,10 +4,12 @@ export const InputComp = ({
   label,
   placeholder,
   onChange,
+  name,
 }: {
   label?: string;
   placeholder?: string;
   onChange?: any;
+  name?: string;
 }) => {
   return (
     <div className="">
@@ -19,6 +21,7 @@ export const InputComp = ({
           onChange={onChange}
           className="border-none py-4 outline-none flex-1"
           placeholder={placeholder}
+          name={name}
         />
       </div>
     </div>
@@ -28,9 +31,11 @@ export const InputComp = ({
 export const TextAreaComp = ({
   label,
   placeholder,
+  name,
 }: {
   label?: string;
   placeholder?: string;
+  name?: string;
 }) => {
   return (
     <div className="mx-4">
@@ -40,6 +45,7 @@ export const TextAreaComp = ({
           required
           className="border-none py-4 h-full outline-none flex-1"
           placeholder={placeholder}
+          name={name}
         />
       </div>
     </div>

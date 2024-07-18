@@ -14,6 +14,7 @@ export const Button = ({
 }) => {
   return (
     <button
+      type="submit"
       onClick={onClick}
       className={`${className} bg-[#703BF7] px-6 py-2.5 font-medium text-center flex items-center justify-center text-white rounded-md text-sm`}
     >
