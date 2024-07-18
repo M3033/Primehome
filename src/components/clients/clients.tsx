@@ -34,7 +34,7 @@ export const Clients = () => {
                 </div>
                 <Button
                   hrefLink="/properties"
-                  className="!bg-transparent !transition-all !duration-300 hover:!bg-[#162B6F] border border-md w-full lg:w-auto my-4 lg:my-0"
+                  className="!bg-transparent !transition-all !duration-300 hover:!bg-[#162B6F] border border-md w-full lg:w-auto my-4 hover:!text-white lg:my-0"
                   title="Visit Website"
                 />
               </div>
