@@ -78,7 +78,7 @@ const question = [
   },
 ];
 
-export const HomeScreen = () => {
+const HomeScreen = () => {
   return (
     <div className="relative">
       <div className="relative h-[80vh] sm:h-[50vh] md:h-[60vh] mb-[6.5rem] md:mb-0 xl:h-screen w-full">
@@ -108,7 +108,7 @@ export const HomeScreen = () => {
               className="h-[3.4rem] w-full mb-4 sm:mb-0 sm:w-auto bg-transparent border-white border"
             />
           </div>
-          
+
           <div className="flex-1 ">
             <Button
               hrefLink="/properties"
@@ -143,3 +143,5 @@ export const HomeScreen = () => {
     </div>
   );
 };
+
+export default HomeScreen;
