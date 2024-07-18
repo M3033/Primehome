@@ -1,0 +1,224 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { Button } from "../button/button";
+import { usePathname } from "next/navigation";
+
+export const NavbarComp = () => {
+  const [isOpen, setIsOpen] = useState<boolean>(true);
+  const [navOpen, setNavOpen] = useState<boolean>(false);
+  const [pathName, setPathName] = useState<string>("");
+  const current = usePathname();
+
+  const handleClose = () => {
+    setTimeout(() => {
+      setIsOpen((prev) => !prev);
+    }, 1000);
+  };
+
+  useEffect(() => {
+    if (current == "/") {
+      setPathName("Home");
+    }
+    if (current == "/about") {
+      setPathName("/about");
+    }
+    if (current == "/properties") {
+      setPathName("/properties");
+    }
+    if (current == "/services") {
+      setPathName("/services");
+    }
+    if (current == "/contact") {
+      setPathName("/contact");
+    }
+  }, [pathName, current]);
+
+  return (
+    <div className="bg-white">
+      {isOpen ? (
+        <div className="flex bg-white border-b text-[14px] border-gray-200 justify-center items-center h-16 md:h-14 px-4 sm:px-0 h-20 pr-10  w-full">
+          <p className="text-xs sm:text-sm md:text-base">
+            ✨Discover Your Dream Property, Construction and Agriculture with
+            Prime Homes &nbsp;
+            <Link href={"/about"} className="underline">
+              Learn More
+            </Link>
+          </p>
+          <Image
+            width={22}
+            height={22}
+            alt={"close"}
+            onClick={handleClose}
+            className="self-center absolute md:right-6 lg:right-20 right-4 cursor-pointer"
+            src="/assets/images/close.png"
+          />
+        </div>
+      ) : null}
+      <div className="flex justify-between items-center pt-4 md:pt-8 pb-5 px-2  xl:px-20">
+        <div className="relative xl:bg-cover bg-contain h-10 md:h-20 w-40 md:w-40 lg:h-20 xl:w-80">
+          <Image
+            fill
+            alt={"logo"}
+            className="absolute"
+            src="/assets/images/logo.png"
+          />
+        </div>
+        <nav className="">
+          <ul className="hidden xl:flex gap-4 self-start px-20">
+            <li>
+              <Link
+                onClick={() => setPathName("/")}
+                className={`${
+                  current === "/"
+                    ? "border-black border text-sm py-2.5  px-4 rounded-md"
+                    : "text-sm py-2.5  px-4 rounded-md"
+                }`}
+                href={"/"}
+              >
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link
+                onClick={() => setPathName("/about")}
+                href={"/about"}
+                className={`${
+                  current === "/about"
+                    ? "border-black border text-sm py-2.5  px-4 rounded-md"
+                    : "text-sm py-2.5  px-4 rounded-md"
+                }`}
+              >
+                About Us
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={`${
+                  current === "/properties"
+                    ? "border-black border text-sm py-2.5  px-4 rounded-md"
+                    : "text-sm py-2.5  px-4 rounded-md"
+                }`}
+                href={"/properties"}
+                onClick={() => setPathName("/properties")}
+              >
+                Properties
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={`${
+                  current === "/services"
+                    ? "border-black border text-sm py-2.5  px-4 rounded-md"
+                    : "text-sm py-2.5  px-4 rounded-md"
+                }`}
+                href={"/services"}
+                onClick={() => setPathName("/services")}
+              >
+                Services
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <div className="flex items-center gap-4">
+          <button onClick={() => setPathName("/contact")}>
+            <Button
+              hrefLink={"/contact"}
+              className="md:block hidden"
+              title="Contact Us"
+            />
+          </button>
+          <button
+            onClick={() => setNavOpen((prev) => !prev)}
+            className="relative xl:bg-cover md:hidden bg-contain h-8 w-8"
+          >
+            <Image
+              fill
+              alt={"bar"}
+              className="absolute"
+              src="/assets/images/hamburger.png"
+            />
+          </button>
+        </div>
+      </div>
+      {navOpen ? (
+        <nav
+          className={`${
+            !navOpen
+              ? "-translate-x-3.5"
+              : "translate-x-0 min-h-screen fixed transition-all transform ease-linear duration-500 bg-white sm:px-20 sm:w-1/2 w-[80%] h-screen"
+          }`}
+        >
+          <ul className="xl:hidden flex flex-col gap-10 h-full pt-4 overflow-y-scroll">
+            <li>
+              <Link
+                className={`${
+                  current === "/"
+                    ? "text-sm py-2.5 text-[#703BF7]  px-4 rounded-md"
+                    : "text-sm py-2.5  px-4 rounded-md"
+                }`}
+                href={"/"}
+                onClick={() => setPathName("/")}
+              >
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={`${
+                  current === "/about"
+                    ? "text-sm py-2.5 text-[#703BF7]  px-4 rounded-md"
+                    : "text-sm py-2.5  px-4 rounded-md"
+                }`}
+                href={"/about"}
+                onClick={() => setPathName("/about")}
+              >
+                About Us
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={`${
+                  current === "/properties"
+                    ? "text-sm py-2.5 text-[#703BF7]  px-4 rounded-md"
+                    : "text-sm py-2.5  px-4 rounded-md"
+                }`}
+                href={"/properties"}
+                onClick={() => setPathName("/properties")}
+              >
+                Properties
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={`${
+                  current === "/services"
+                    ? "text-sm py-2.5 text-[#703BF7]  px-4 rounded-md"
+                    : "text-sm py-2.5  px-4 rounded-md"
+                }`}
+                href={"/services"}
+                onClick={() => setPathName("/services")}
+              >
+                Services
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={`${
+                  current === "/contact"
+                    ? "text-sm py-2.5 text-[#703BF7]  px-4 rounded-md"
+                    : "text-sm py-2.5  px-4 rounded-md"
+                }`}
+                href={"/contact"}
+                onClick={() => setPathName("/services")}
+              >
+                Contact Us
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      ) : null}
+    </div>
+  );
+};

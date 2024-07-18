@@ -1,0 +1,143 @@
+import Image from "next/image";
+import Link from "next/link";
+import React from "react";
+
+export const Footer = () => {
+  const currentYear = new Date().getFullYear();
+  return (
+    <div>
+      <div className="px-4 xl:px-20 pt-10 xl:pt-20 pb-10 xl:flex items-center justify-between">
+        <div className="">
+          <div className="relative h-10 w-40">
+            <Image
+              fill
+              alt={"close"}
+              objectFit="cover"
+              className="absolute"
+              src="/assets/images/logo.png"
+            />
+          </div>
+          <div className="flex border px-4 max-w-fit my-4 justify-between items-center gap-4 rounded-md">
+            <div className="relative h-5 w-5">
+              <Image
+                alt={`email`}
+                className="absolute inset-0 w-full h-full object-cover"
+                src="/assets/images/email.png"
+                layout="mail"
+                fill
+              />
+            </div>
+            <input
+              type="email"
+              required
+              className="border-none py-4 outline-none"
+              placeholder="Enter Your Email"
+            />
+            <div className="relative text-black h-5 w-5">
+              <Image
+                alt={`send`}
+                className="absolute w-full h-full object-cover"
+                src="/assets/images/send.png"
+                layout="mail"
+                fill
+              />
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-10   md:gap-5 xl:gap-0 2xl:gap-5 xl:w-[65%] pt-5 xl:pt-0  md:self-end">
+          <div className="flex-col flex gap-4">
+            <h6 className="text-gray-500">Home</h6>
+            <p>Hero Section</p>
+            <p>Features</p>
+            <p>Properties</p>
+            <p>Testimonials</p>
+            <p>FAQ’s</p>
+          </div>
+          <div className="flex-col flex gap-4">
+            <h6 className="text-gray-500">About Us</h6>
+            <p>Our Story</p>
+            <p>Our Works</p>
+            <p>How It Works</p>
+            <p>Our Team</p>
+            <p>Our Clients</p>
+          </div>
+          <div className="flex-col flex gap-4">
+            <h6 className="text-gray-500">Properties</h6>
+            <p>Portfolio</p>
+            <p>Categories</p>
+          </div>
+          <div className="flex-col flex gap-4">
+            <h6 className="text-gray-500">Contact Us</h6>
+            <p>Contact Form</p>
+            <p>Our Offices</p>
+          </div>
+          <div className="flex-col flex gap-4">
+            <h6 className="text-gray-500">Services</h6>
+            <p>Valuation Mastery</p>
+            <p>Strategic Marketing</p>
+            <p>Negotiation Wizardry</p>
+            <p>Closing Success</p>
+            <p>Property Management</p>
+          </div>
+        </div>
+      </div>
+      <div className="mx-4 xl:mx-20 pt-10 pb-5 xl:py-10 flex-col xl:flex items-center md:items-start   text-center xl:text-left justify-between">
+        <div className="md:flex items-center text-sm md:text-base leading-relaxed md:leading-normal">
+          <h6>@{currentYear} Prime Homes. All Rights Reserved.</h6> &nbsp;
+          &nbsp;
+          <h6>Terms & Conditions</h6>
+        </div>
+        <div className="flex items-center justify-center md:justify-start mt-5 md:mt-0 md:gap-4">
+          <Link
+            href={"https://www.facebook.com/primehomesgm"}
+            className="relative h-16 w-20 md:h-20 md:w-14"
+          >
+            <Image
+              fill
+              alt={"close"}
+              objectFit="cover"
+              className="absolute  md:p-0 p-2 rounded-full"
+              src="/assets/images/facebook.png"
+            />
+          </Link>
+          <Link
+            href={"https://www.instagram.com/primehomeltdgm/"}
+            className="relative h-14 w-14 md:h-10 md:w-10"
+          >
+            <Image
+              fill
+              alt={"close"}
+              objectFit="contain"
+              className="absolute md:p-0 p-2 rounded-full"
+              src="/assets/images/instagram.png"
+            />
+          </Link>
+          <Link
+            href={"https://x.com/primehomesltdgm"}
+            className="relative h-16 w-20 md:h-20 md:w-14"
+          >
+            <Image
+              fill
+              alt={"close"}
+              objectFit="cover"
+              className="absolute  md:p-0 p-2 rounded-full"
+              src="/assets/images/twitter.png"
+            />
+          </Link>
+          <Link
+            href={"https://youtu.be/z4H_X8jZBBQ?si=BPxFeyThiwAYoFRI"}
+            className="relative h-16 w-20 md:h-20 md:w-14"
+          >
+            <Image
+              fill
+              alt={"close"}
+              objectFit="cover"
+              className="absolute md:p-0 p-2 rounded-full"
+              src="/assets/images/youtube.png"
+            />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};

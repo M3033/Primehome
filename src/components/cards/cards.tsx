@@ -1,0 +1,186 @@
+import React from "react";
+import { Button } from "../button/button";
+import Image from "next/image";
+
+interface IData {
+  data: {
+    id: number;
+    title: string;
+    description: string;
+    option1?: string;
+    option2?: string;
+    option3?: string;
+    headquarter?: string;
+  }[];
+  btnTitle?: string;
+  btnClassName?: string;
+  address?: boolean;
+}
+
+export const Cards: React.FC<IData> = ({
+  data,
+  btnTitle = "View All Properties",
+  btnClassName = "bg-white !text-black border border-black ",
+  address,
+}) => {
+  return (
+    <div className="mx-4 xl:mx-20">
+      <div
+        className={`grid md:grid-cols-1 lg:grid-cols-2 ${
+          address ? "xl:grid-cols-2" : "xl:grid-cols-3 border-b"
+        } border-black  pb-10  gap-5 mb-5`}
+      >
+        {data?.map(
+          ({
+            id,
+            title,
+            description,
+            option1,
+            option2,
+            option3,
+            headquarter,
+          }) => (
+            <div
+              key={id}
+              className="border md:block hidden last:block border-black rounded-md p-5"
+            >
+              <div className="text-sm mt-5 mb-3">{headquarter}</div>
+              <div>
+                {!address ? (
+                  <div>
+                    <div className="relative h-60 mb-5 w-full">
+                      <Image
+                        alt="property-1"
+                        fill
+                        className="absolute"
+                        src={"/assets/images/p1.png"}
+                      />
+                    </div>
+                  </div>
+                ) : null}
+                <h5 className="font-medium">{title}</h5>
+                <p className="py-2 text-[13px] font-medium text-gray-500">
+                  {description}
+                  <span className="text-black text-sm border-b border-black">
+                    Read More
+                  </span>
+                </p>
+                <div
+                  className={`${
+                    address ? "gap-6 mt-4 !grid-cols-1 sm:!grid-cols-2" : " md:flex"
+                  } grid grid-cols-2 items-center justify-between gap-2`}
+                >
+                  <p className="border px-2 flex-1 text-center flex items-center justify-center gap-1 border-black rounded-full text-sm py-1">
+                    <div className="relative h-3.5 w-3.5">
+                      <Image
+                        alt={title}
+                        objectFit="cover"
+                        fill
+                        className="absolute"
+                        src={`/assets/images/${
+                          address ? "mail.png" : "pi1.png"
+                        }`}
+                      />
+                    </div>
+                    {option1}
+                  </p>
+                  <p className="border px-2 flex-1 text-center justify-center flex items-center gap-1 border-black rounded-full text-sm py-1">
+                    <div className="relative h-3.5 w-3.5">
+                      <Image
+                        alt={title}
+                        objectFit="cover"
+                        fill
+                        className="absolute"
+                        src={`/assets/images/${
+                          address ? "phone.png" : "pi2.png"
+                        }`}
+                      />
+                    </div>
+                    {option2}
+                  </p>
+                  <p className="border px-2 flex-1 justify-center text-center flex items-center gap-1 border-black rounded-full text-sm py-1">
+                    <div className="relative h-3.5 w-3.5">
+                      <Image
+                        alt={title}
+                        objectFit="cover"
+                        fill
+                        className="absolute"
+                        src={`/assets/images/${
+                          address ? "location.png" : "pi3.png"
+                        }`}
+                      />
+                    </div>
+                    {option3}
+                  </p>
+                </div>
+              </div>
+              <div className="flex justify-between items-center">
+                {!address ? (
+                  <div>
+                    <p className="pt-6 pb-1 text-sm">Price</p>
+                    <h5 className="font-medium">$550,000</h5>
+                  </div>
+                ) : null}
+                <Button
+                  className={`${address ? "!w-full mt-6" : "w-auto"} self-end`}
+                  title={address ? "Get Direction" : "Book Property"}
+                />
+              </div>
+            </div>
+          )
+        )}
+      </div>
+      {!address ? (
+        <div className="md:flex hidden  justify-between">
+          <div className="flex items-center py-4">
+            <p>01</p>&nbsp;of&nbsp;<p>60</p>
+          </div>
+          <div className="flex items-center gap-4 py-4">
+            <div className="relative h-8 mb-5 w-8">
+              <Image
+                alt={`prev`}
+                className="absolute inset-0 w-full h-full object-cover"
+                src="/assets/images/prev.png"
+                layout="fill"
+              />
+            </div>
+            <div className="relative h-8 mb-5 w-8">
+              <Image
+                alt={`next`}
+                className="absolute inset- w-full h-full object-cover"
+                src="/assets/images/next.png"
+                layout="fill"
+              />
+            </div>
+          </div>
+        </div>
+      ) : null}
+      <div className={`md:hidden gap-2  justify-between w-full  flex items-center  ${address ? "sm:py-4" :"pb-3"}`}>
+        <Button
+          hrefLink={"/properties"}
+          title={btnTitle}
+          className={btnClassName}
+        />
+        {!address ? (
+          <div className="md:hidden gap-2 justify-end   flex items-center  py-4">
+            <Image
+              alt={`prev`}
+              height={31}
+              width={31}
+              src="/assets/images/prev.png"
+            />
+            <div className="flex items-center">
+              <p>01</p>&nbsp;of&nbsp;<p>60</p>
+            </div>
+            <Image
+              alt={`next`}
+              height={31}
+              width={31}
+              src="/assets/images/next.png"
+            />
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+};
