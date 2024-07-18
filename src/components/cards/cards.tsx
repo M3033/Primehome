@@ -11,6 +11,7 @@ interface IData {
     option2?: string;
     option3?: string;
     headquarter?: string;
+    image: string;
   }[];
   btnTitle?: string;
   btnClassName?: string;
@@ -39,6 +40,7 @@ export const Cards: React.FC<IData> = ({
             option2,
             option3,
             headquarter,
+            image,
           }) => (
             <div
               key={id}
@@ -50,10 +52,10 @@ export const Cards: React.FC<IData> = ({
                   <div>
                     <div className="relative h-60 mb-5 w-full">
                       <Image
-                        alt="property-1"
+                        alt={title}
                         fill
                         className="absolute"
-                        src={"/assets/images/p1.png"}
+                        src={image}
                       />
                     </div>
                   </div>
@@ -67,7 +69,9 @@ export const Cards: React.FC<IData> = ({
                 </p>
                 <div
                   className={`${
-                    address ? "gap-6 mt-4 !grid-cols-1 sm:!grid-cols-2" : " md:flex"
+                    address
+                      ? "gap-6 mt-4 !grid-cols-1 sm:!grid-cols-2"
+                      : " md:flex"
                   } grid grid-cols-2 items-center justify-between gap-2`}
                 >
                   <p className="border px-2 flex-1 text-center flex items-center justify-center gap-1 border-black rounded-full text-sm py-1">
@@ -155,7 +159,11 @@ export const Cards: React.FC<IData> = ({
           </div>
         </div>
       ) : null}
-      <div className={`md:hidden gap-2  justify-between w-full  flex items-center  ${address ? "sm:py-4" :"pb-3"}`}>
+      <div
+        className={`md:hidden gap-2  justify-between w-full  flex items-center  ${
+          address ? "sm:py-4" : "pb-3"
+        }`}
+      >
         <Button
           hrefLink={"/properties"}
           title={btnTitle}

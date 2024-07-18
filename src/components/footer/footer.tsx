@@ -18,10 +18,10 @@ export const Footer = () => {
             />
           </div>
           <div className="flex border px-4 max-w-fit my-4 justify-between items-center gap-4 rounded-md">
-            <div className="relative h-5 w-5">
+            <div className="relative hidden lg:block  h-5 w-5">
               <Image
                 alt={`email`}
-                className="absolute inset-0 w-full h-full hidden lg:block object-cover"
+                className="absolute inset-0 w-full h-full object-cover"
                 src="/assets/images/email.png"
                 layout="mail"
                 fill

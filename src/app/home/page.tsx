@@ -36,6 +36,7 @@ const data = [
     option1: "4-Bedroom",
     option2: "3-Bedroom",
     option3: "Villa",
+    image: "/assets/images/p1.png",
   },
   {
     id: 2,
@@ -45,6 +46,7 @@ const data = [
     option1: "2-Bedroom",
     option2: "2-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h2.png",
   },
   {
     id: 3,
@@ -54,6 +56,7 @@ const data = [
     option1: "3-Bedroom",
     option2: "3-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h3.png",
   },
 ];
 

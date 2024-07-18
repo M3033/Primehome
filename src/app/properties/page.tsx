@@ -41,6 +41,7 @@ const data = [
     option1: "4-Bedroom",
     option2: "3-Bedroom",
     option3: "Villa",
+    image: "/assets/images/p1.png",
   },
   {
     id: 2,
@@ -50,6 +51,7 @@ const data = [
     option1: "2-Bedroom",
     option2: "2-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h2.png",
   },
   {
     id: 3,
@@ -59,6 +61,7 @@ const data = [
     option1: "3-Bedroom",
     option2: "3-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h3.png",
   },
 ];
 
@@ -71,6 +74,7 @@ const listOfProperties = [
     option1: "4-Bedroom",
     option2: "3-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h4.png",
   },
   {
     id: 2,
@@ -80,6 +84,7 @@ const listOfProperties = [
     option1: "2-Bedroom",
     option2: "2-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h5.png",
   },
   {
     id: 3,
@@ -89,6 +94,7 @@ const listOfProperties = [
     option1: "3-Bedroom",
     option2: "3-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h6.png",
   },
   {
     id: 4,
@@ -98,6 +104,7 @@ const listOfProperties = [
     option1: "4-Bedroom",
     option2: "3-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h7.png",
   },
   {
     id: 5,
@@ -107,6 +114,7 @@ const listOfProperties = [
     option1: "2-Bedroom",
     option2: "2-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h8.png",
   },
   {
     id: 6,
@@ -116,6 +124,7 @@ const listOfProperties = [
     option1: "3-Bedroom",
     option2: "3-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h9.png",
   },
   {
     id: 7,
@@ -125,6 +134,7 @@ const listOfProperties = [
     option1: "4-Bedroom",
     option2: "3-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h10.png",
   },
   {
     id: 8,
@@ -134,6 +144,7 @@ const listOfProperties = [
     option1: "2-Bedroom",
     option2: "2-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h11.png",
   },
   {
     id: 9,
@@ -143,6 +154,7 @@ const listOfProperties = [
     option1: "3-Bedroom",
     option2: "3-Bedroom",
     option3: "Villa",
+    image: "/assets/images/h12.png",
   },
 ];
 
@@ -156,7 +168,7 @@ const Properties = () => {
         <div className="relative h-[32vh] sm:h-[80vh] mb-[6.5rem] md:mb-0 md:h-screen w-full">
           <Image
             fill
-            alt={"close"} 
+            alt={"close"}
             objectFit="cover"
             className="absolute"
             src="/assets/images/properties-banner.png"
