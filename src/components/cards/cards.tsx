@@ -74,7 +74,7 @@ export const Cards: React.FC<IData> = ({
                       : " md:flex"
                   } grid grid-cols-2 items-center justify-between gap-1`}
                 >
-                  <p className="border px-2 flex-1 text-center flex items-center justify-center gap-1 border-black rounded-full text-sm py-1">
+                  <p className="border px-2 min-w-max  flex-1 text-center flex items-center justify-center gap-1 border-black rounded-full text-sm py-1">
                     <div className="relative h-3.5 w-3.5">
                       <Image
                         alt={title}
@@ -88,7 +88,7 @@ export const Cards: React.FC<IData> = ({
                     </div>
                     {option1}
                   </p>
-                  <p className="border px-2 flex-1 text-center justify-center flex items-center gap-1 border-black rounded-full text-sm py-1">
+                  <p className="border min-w-max px-2 flex-1 text-center justify-center flex items-center gap-1 border-black rounded-full text-sm py-1">
                     <div className="relative h-3.5 w-3.5">
                       <Image
                         alt={title}
@@ -102,7 +102,7 @@ export const Cards: React.FC<IData> = ({
                     </div>
                     {option2}
                   </p>
-                  <p className="border px-2 flex-1 justify-center text-center flex items-center gap-1 border-black rounded-full text-sm py-1">
+                  <p className="border min-w-max  px-2 flex-1 justify-center text-center flex items-center gap-1 border-black rounded-full text-sm py-1">
                     <div className="relative h-3.5 w-3.5">
                       <Image
                         alt={title}
