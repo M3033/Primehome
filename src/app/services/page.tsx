@@ -233,7 +233,7 @@ const Services = () => {
             showBtn={false}
           />
           <div className="pl-0 xl:pl-0">
-            <FrequentlyAskedQuestions col1 data={smartInvestment} />
+            <FrequentlyAskedQuestions btnClassName="!text-black" col1 data={smartInvestment} />
           </div>
         </div>
         <div className="pl-4 xl:pl-0">

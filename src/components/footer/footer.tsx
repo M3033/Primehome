@@ -8,7 +8,7 @@ export const Footer = () => {
     <div>
       <div className="px-4 xl:px-20 pt-10 xl:pt-20 pb-10 xl:flex items-center justify-between">
         <div className="">
-          <div className="relative w-40 h-10 lg:h-20 lg:w-60">
+          <div className="relative w-40 h-10 lg:h-20 lg:w-60 lg:-ml-10">
             <Image
               fill
               alt={"close"}
