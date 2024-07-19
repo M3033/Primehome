@@ -8,10 +8,10 @@ export const Footer = () => {
     <div>
       <div className="px-4 xl:px-20 pt-10 xl:pt-20 pb-10 xl:flex items-center justify-between">
         <div className="">
-          <div className="relative w-40 h-10 lg:h-20 lg:w-60 lg:-ml-10">
+          <div className="relative xl:bg-cover bg-contain h-16 md:h-24 w-44 md:w-44 -ml-6 md:ml-1 lg:h-24 xl:w-[12rem]">
             <Image
               fill
-              alt={"close"}
+              alt={"logo"}
               objectFit="contain"
               className="absolute"
               src="/assets/images/logo.png"

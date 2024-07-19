@@ -57,7 +57,7 @@ export const NavbarComp = () => {
         </div>
       ) : null}
       <div className="flex justify-between items-center pt-4 md:pt-8 pb-5 px-2  xl:px-20">
-        <div className="relative xl:bg-cover bg-contain h-12 md:h-20 w-40 md:w-40 -ml-6 md:ml-1 lg:h-22 xl:w-[10rem]">
+        <div className="relative xl:bg-cover bg-contain h-16 md:h-24 w-44 md:w-44 -ml-6 md:ml-1 lg:h-24 xl:w-[12rem]">
           <Image
             fill
             alt={"logo"}
