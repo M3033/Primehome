@@ -5,7 +5,7 @@ import { Button } from "../button/button";
 export const FrequentlyAskedQuestions = ({
   data = [],
   btnTitle = "View All FAQ’s",
-  btnClassName = "!bg-black border border-black text-white",
+  btnClassName = "!bg-black border border-black",
   col1 = false,
 }: {
   col1?: boolean;
@@ -48,10 +48,10 @@ export const FrequentlyAskedQuestions = ({
                 <Button
                   hrefLink="/properties"
                   title={col1 ? "Learn More" : "Read More"}
-                  className={`border border-white flex-1  md:w-max  !text-black my-4 transition duration-300 ease-linear ${
+                  className={`border border-white flex-1  md:w-max  my-4 transition duration-300 ease-linear ${
                     col1
-                      ? "!hover:gray-500 bg-gray-100"
-                      : "hover:bg-black hover:!text-black bg-transparent"
+                      ? "!hover:gray-500 bg-gray-100 !text-black "
+                      : "hover:bg-black hover:text-black bg-transparent !text-white"
                   }`}
                 />
               </div>
