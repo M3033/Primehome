@@ -40,9 +40,13 @@ export default function RootLayout({
         <link rel="icon" href="/assets/images/title-logo.png" />;
       </Head>
       <html lang="en">
-        <body className={inter.className}>
+        <body className={`inter.className ${"hidden lg:block"}`}>
           {children}
           <Footer />
+        </body>
+        <body className="lg:hidden flex items-center justify-center text-xl">
+          This website is optimized for desktop viewing. Please use a desktop
+          device to access the full content.
         </body>
       </html>
     </>
