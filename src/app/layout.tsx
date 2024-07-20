@@ -37,7 +37,7 @@ export default function RootLayout({
           content="https://i.pinimg.com/474x/9a/db/f5/9adbf518d294ead819e94788caf712f9.jpg"
         />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="icon" href="/assets/images/title-logo.png" />;
+        <link rel="icon" href="/assets/images/title-logo.jpeg" />;
       </Head>
       <html lang="en">
         <body className={inter.className}>

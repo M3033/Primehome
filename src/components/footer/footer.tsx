@@ -8,15 +8,17 @@ export const Footer = () => {
     <div>
       <div className="px-4 xl:px-20 pt-10 xl:pt-20 pb-10 xl:flex items-center justify-between">
         <div className="">
-          <div className="relative xl:bg-cover bg-contain h-16 md:h-24 w-44 md:w-44 -ml-6 md:ml-1 lg:h-24 xl:w-[12rem]">
-            <Image
-              fill
-              alt={"logo"}
-              objectFit="contain"
-              className="absolute"
-              src="/assets/images/logo.png"
-            />
-          </div>
+           <div className="flex -ml-6 xl:-ml-24 justify-between xl:justify-start items-center pt-4 md:pt-8 pb-5 px-2  xl:px-20">
+        <div className="relative xl:bg-cover bg-contain h-16 md:h-24 w-[14rem] sm:w-44 md:w-[22rem] ml-2 md:ml-1  xl:w-[18rem] xl:h-[5rem]">
+          <Image
+            fill
+            alt={"logo"}
+            objectFit="cover"
+            className="absolute"
+            src="/assets/images/logo.jpeg"
+          />
+        </div>
+        </div>
           <div className="flex border px-4 max-w-fit my-4 justify-between items-center gap-4 rounded-md">
             <div className="relative hidden lg:block  h-5 w-5">
               <Image
