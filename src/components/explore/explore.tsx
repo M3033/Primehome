@@ -13,11 +13,6 @@ const listItems = [
     imagePath: "/assets/images/e2.png",
   },
   {
-    id: 3,
-    title: "Construction and Construction Management",
-    imagePath: "/assets/images/e3.png",
-  },
-  {
     id: 4,
     title: "Real Estate Development",
     imagePath: "/assets/images/e4.png",
@@ -27,7 +22,7 @@ const listItems = [
 export const ExploreComp = () => {
   return (
     <div className="border-gray-100  border-y-[10px]">
-      <div className="grid grid-cols-2 border md:border-none border-black rounded-md p-2 md:grid-cols-3 lg:grid-cols-4 items-center justify-between mx-4 xl:mx-20 my-6 gap-5">
+      <div className="grid grid-cols-2 border md:border-none border-black rounded-md p-2 md:grid-cols-3 lg:grid-cols-3 items-center justify-between mx-4 xl:mx-20 my-6 gap-5">
         {listItems.map(({ id, title, imagePath }) => (
           <div
             key={id}

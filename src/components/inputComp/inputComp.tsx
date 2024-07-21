@@ -100,3 +100,27 @@ export const HowDidYouHearAboutUs = () => {
     </div>
   );
 };
+
+export const PropertyType= () => {
+  return (
+    <div>
+      <label htmlFor="label">How Did You Hear About Us?</label>
+      <div className="flex border px-4 flex-1 w-full my-4 border-black  justify-between items-center gap-4 rounded-md">
+        <select
+          required
+          name="How Did You Hear About Us?"
+          className="border-none text-black bg-white py-4 outline-none flex-1"
+        >
+          <option value="Facebook">Facebook</option>
+          <option value="Whatsapp">Whatsapp</option>
+          <option value="Instagram">Instagram</option>
+          <option value="Friends">Friends</option>
+          <option value="Twitter">Twitter</option>
+          <option value="Google">Google</option>
+          <option value="Youtube">Youtube</option>
+          <option value="Other">Others</option>
+        </select>
+      </div>
+    </div>
+  );
+};

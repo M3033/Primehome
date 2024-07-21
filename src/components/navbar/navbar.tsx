@@ -57,7 +57,7 @@ export const NavbarComp = () => {
         </div>
       ) : null}
       <div className="flex justify-between items-center pt-4 md:pt-8 pb-5 px-2  xl:px-20 -ml-4">
-        <div className="relative xl:bg-cover bg-contain h-16 md:h-24 w-[14rem] sm:w-44 md:w-[22rem] ml-2 md:ml-1  xl:w-[18rem] xl:h-[5rem]">
+        <div className="relative xl:bg-cover bg-contain h-20  md:h-24 w-[30rem] sm:w-[34rem] md:w-[24rem] ml-2 md:ml-1  xl:w-[32rem] xl:h-[8rem]">
           <Image
             fill
             alt={"logo"}
@@ -189,6 +189,19 @@ export const NavbarComp = () => {
                 onClick={() => setPathName("/properties")}
               >
                 Properties
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={`${
+                  current === "/properties"
+                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
+                    : "text-sm py-2.5  px-4 rounded-md"
+                }`}
+                href={"/properties"}
+                onClick={() => setPathName("/properties")}
+              >
+                Prime Home Builders
               </Link>
             </li>
             <li>

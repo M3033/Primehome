@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Footer, NavbarComp } from "@/components";
 import Head from "next/head";
+import Image from "next/image";
+import Link from "next/link";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -20,6 +22,8 @@ export default function RootLayout({
   title?: string;
 }>) {
   const pageTitle = title ? `${title} - ${metadata.title}` : metadata.title;
+  const whatsappNumber = "+2202252662";
+
   return (
     <>
       <Head>
@@ -43,6 +47,23 @@ export default function RootLayout({
         <body className={inter.className}>
           {children}
           <Footer />
+          <div className="fixed bottom-5 rounded-full left-5">
+            <Link
+              href={`https://api.whatsapp.com/send?phone=${encodeURIComponent(
+                whatsappNumber
+              )}`}
+            >
+              <div className="relative h-12 w-12 md:h-14 md:w-14 lg:w-20 rounded-full border lg:h-20 animate-bounce duration-500 ease-linear cursor-pointer mt-4">
+                <Image
+                  fill
+                  className="absolute rounded-full"
+                  alt={"Explore"}
+                  objectFit="cover"
+                  src={"/assets/images/whatsapp-icon.png"}
+                />
+              </div>
+            </Link>
+          </div>
         </body>
       </html>
     </>

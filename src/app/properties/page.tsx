@@ -222,7 +222,14 @@ const Properties = () => {
                       src="/assets/images/pb-2.png"
                     />
                   </div>
-                  <h6>&nbsp;Property Type</h6>
+                  <h6>
+                    &nbsp;Property Type{" "}
+                    <select name="" id="" className="border border-black rounded">
+                      <option value="">Rental</option>
+                      <option value="">Sale</option>
+                      <option value="">Land</option>
+                    </select>
+                  </h6>
                 </div>
                 <div className="flex items-center">
                   <div className="relative h-7 w-7 ">
