@@ -1,3 +1,4 @@
+"use client";
 import {
   EstateJourney,
   ExploreComp,
@@ -8,12 +9,13 @@ import {
 } from "@/components";
 import { Metadata } from "next";
 import Image from "next/image";
+import { useState } from "react";
 
-export const metadata: Metadata = {
-  title: "Services - Prime Homes",
-  description:
-    "Prime Home Builders is a Gambian-based construction company specializing in all kinds of buildings, residential and commercial. With over 5 years of experience, we have a proven track record of delivering high-quality construction projects on time and within budget.At Prime Home Builders, we pride ourselves on our commitment to customer satisfaction and our ability to exceed our clients' expectations. Our team of skilled professionals, including architects, engineers, project managers, and tradespeople, work together seamlessly to ensure that each project is completed to the highest standards. We offer a wide range of construction services, including planning, building, and are equipped to handle projects of all sizes and complexities. Our attention to detail, dedication to safety, and commitment to excellence have earned us a reputation as one of the top construction companies in the area.",
-};
+// export const metadata: Metadata = {
+//   title: "Services - Prime Homes",
+//   description:
+//     "Prime Homes is known as a leading Real Estate Developer throughout Gambia. We specialize in developing the highest quality commercial, residential, and mixed-use space. Our belief in making great architecture guides our practice, and we are proud to have delivered exceptional projects and excellent returns since 2021. Explore the site and discover how we can work together to develop your space.",
+// };
 
 const listItems = [
   {
@@ -178,7 +180,77 @@ const contentManagement = [
   },
 ];
 
+const rental = [
+  {
+    id: 1,
+    image: "/assets/images/r1.jpg",
+    title: "Fully furnished 2-bed home at Tanji",
+    description: "All rooms Air-conditioned",
+    price: "Price: £32 per night",
+  },
+  {
+    id: 2,
+    image: "/assets/images/r2.jpg",
+    title: "Prime Residence Apartment,kololi Sands",
+    description:
+      "Luxury and modern apartment, one bedroom with large terrace or balcony. With unparalleled views and garden access. Modern-day bathroom and a high-end kitchen, Wi-Fi smart TV and room is fully air conditioning",
+    price: "Price: £120 per night",
+  },
+  {
+    id: 3,
+    image: "/assets/images/r3.jpg",
+    title: "Dalaba Luxury Apartments",
+    description:
+      "3 bathrooms Fully furnished Free wifi All rooms Air-conditioned 24-hour man security with cctv surveillance, 24-hour water and electricity backup",
+    price: "Price: £49.99 per night",
+  },
+  {
+    i: 4,
+    image: "/assets/images/r6.jpg",
+    title: "Prime Residence Apartment,kololi Sands",
+    description:
+      "Luxury and modern apartment, one bedroom with large terrace or balcony. With unparalleled views and garden access. Modern-day bathroom and a high-end kitchen, Wi-Fi smart TV and room is fully air conditioning",
+    price: "Price: £120 per night",
+  },
+  // {
+  //   image: "/assets/images/r5.jpg",
+  //   title: "Fully furnished 2-bed home at Tanji",
+  //   description: "All rooms Air-conditioned",
+  //   price: "Price: £32 per night",
+  // },
+  // {
+  //   title: "Fully furnished 2-bed home at Tanji",
+  //   description: "All rooms Air-conditioned",
+  //   price: "Price: £32 per night",
+  // },
+  // {
+  //   image: "/assets/images/r7.jpg",
+  //   title: "Fully furnished 2-bed home at Tanji",
+  //   description: "All rooms Air-conditioned",
+  //   price: "Price: £32 per night",
+  // },
+  // {
+  //   image: "/assets/images/r8.jpg",
+  //   title: "Fully furnished 2-bed home at Tanji",
+  //   description: "All rooms Air-conditioned",
+  //   price: "Price: £32 per night",
+  // },
+  // {
+  //   image: "/assets/images/r9.jpg",
+  //   title: "Fully furnished 2-bed home at Tanji",
+  //   description: "All rooms Air-conditioned",
+  //   price: "Price: £32 per night",
+  // },
+  // {
+  //   image: "/assets/images/r10.jpg",
+  //   title: "Fully furnished 2-bed home at Tanji",
+  //   description: "All rooms Air-conditioned",
+  //   price: "Price: £32 per night",
+  // },
+];
+
 const Services = () => {
+  const [substring, setSubString] = useState<number>(25);
   return (
     <>
       <div className="sticky top-0 z-50">
@@ -233,7 +305,11 @@ const Services = () => {
             showBtn={false}
           />
           <div className="pl-0 xl:pl-0">
-            <FrequentlyAskedQuestions btnClassName="!text-black" col1 data={smartInvestment} />
+            <FrequentlyAskedQuestions
+              btnClassName="!text-black"
+              col1
+              data={smartInvestment}
+            />
           </div>
         </div>
         <div className="pl-4 xl:pl-0">
@@ -254,6 +330,54 @@ const Services = () => {
         <div className="pl-4 xl:pl-0">
           <PropertyValuesComp construction cols2 data={content} />
         </div>
+      </div>
+      <div className="grid xl:grid-cols-2 items-center justify-between">
+        <div className="pl-0 xl:pl-0">
+          <FeaturedPropertiesHeading
+            title="Rentals"
+            description="Welcome to your new home! Nestled in the heart of  Dalaba , this spacious 3-bedroom, 2-bathroom house offers the perfect blend of comfort and convenience"
+            showBtn={false}
+          />
+        </div>
+      </div>
+      <div className="mx-4 xl:mx-20 grid sm:grid-cols-2 xl:grid-cols-3 gap-x-5">
+        {rental.map(({ id, image, title, description, price }) => (
+          <div
+            key={id}
+            className="rounded-xl border !max-h-min bg-[#162B6F] hover:scale-105 hover:shadow-sm shadow transition-all duration-700 hover:bg-gray-200 hover:text-black text-white border-black text-center my-4"
+          >
+            <div className="relative h-60 mb-5 w-full rounded-t-xl">
+              <Image
+                alt={title}
+                fill
+                className="absolute rounded-t-xl"
+                src={image}
+              />
+            </div>
+            <div className="px-4 text-lg  font-medium">{title}</div>
+            <div className="px-4 py-2">
+              {description?.length > 25
+                ? `${description?.substring(0, substring) + "..."}`
+                : description}
+              {substring === 25 ? (
+                <button
+                  className="text-sm underline"
+                  onClick={() => {
+                    setSubString(description.length);
+                  }}
+                >
+                  {" "}
+                  &nbsp;Read more
+                </button>
+              ) : (
+                <button className="text-sm" onClick={() => setSubString(25)}>
+                  &nbsp;Close
+                </button>
+              )}
+            </div>
+            <div className="px-4 pb-5">{price}</div>
+          </div>
+        ))}
       </div>
       <EstateJourney />
     </>
