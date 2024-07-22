@@ -14,11 +14,11 @@ declare global {
           new (
             options: {
               pageLanguage: string;
-              layout: any;
+              layout: number;
             },
             id: string
           ): void;
-          InlineLayout: any;
+          InlineLayout: number;
         };
       };
     };
@@ -39,25 +39,20 @@ export const NavbarComp = () => {
   };
 
   useEffect(() => {
-    if (current == "/") {
+    if (current === "/") {
       setPathName("Home");
-    }
-    if (current == "/about") {
+    } else if (current === "/about") {
       setPathName("/about");
-    }
-    if (current == "/properties") {
+    } else if (current === "/properties") {
       setPathName("/properties");
-    }
-    if (current == "/prime-home-builders") {
+    } else if (current === "/prime-home-builders") {
       setPathName("/prime-home-builders");
-    }
-    if (current == "/services") {
+    } else if (current === "/services") {
       setPathName("/services");
-    }
-    if (current == "/contact") {
+    } else if (current === "/contact") {
       setPathName("/contact");
     }
-  }, [pathName, current]);
+  }, [current]);
 
   useEffect(() => {
     // Load Google Translate script dynamically
@@ -74,26 +69,11 @@ export const NavbarComp = () => {
       };
     };
 
-    loadGoogleTranslate();
-  }, []);
-
-  // Google Translate initialization function
-  useEffect(() => {
-    // Load Google Translate script dynamically
-    const loadGoogleTranslate = () => {
-      const script = document.createElement("script");
-      script.src =
-        "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-      script.async = true;
-      document.body.appendChild(script);
-
-      // Cleanup function
-      return () => {
-        document.body.removeChild(script);
-      };
-    };
-
-    loadGoogleTranslate();
+    if (!window.google || !window.google.translate) {
+      loadGoogleTranslate();
+    } else {
+      window.googleTranslateElementInit();
+    }
   }, []);
 
   // Google Translate initialization function
@@ -124,8 +104,12 @@ export const NavbarComp = () => {
   }, []);
 
   return (
-    <div className={` ${isScrolled ? "bg-transparent" : ""}`}>
-      {isOpen ? (
+    <div
+      className={`fixed top-0 left-0 right-0 z-50 ${
+        isScrolled ? "bg-transparent" : ""
+      }`}
+    >
+      {isOpen && (
         <div
           className={`${
             isScrolled ? "-translate-y-full" : "translate-y-0"
@@ -138,7 +122,7 @@ export const NavbarComp = () => {
             } h-14 border  z-[100] max-w-min mx-2 lg:mx-4`}
           ></div>
           <p className="text-xs sm:text-sm md:text-base">
-            ✨Discover Your Dream Property, Construction and Agriculture with
+            ✨ Discover Your Dream Property, Construction and Agriculture with
             Prime Homes &nbsp;
             <Link href={"/about"} className="underline">
               Learn More
@@ -153,11 +137,11 @@ export const NavbarComp = () => {
             src="/assets/images/close.png"
           />
         </div>
-      ) : null}
+      )}
       <div
-        className={` ${
+        className={`${
           isScrolled ? "-translate-y-[200%]" : "translate-y-0"
-        } flex justify-between -mb-40 items-center transition-transform duration-300 pb-5 px-2  xl:px-20 -ml-4"`}
+        } flex justify-between -mb-40 items-center transition-transform duration-300 pb-5 px-2  xl:px-20 -ml-4`}
       >
         <div className="relative xl:bg-cover bg-contain h-20  md:h-24 w-[30rem] sm:w-[34rem] md:w-[24rem] ml-2 md:ml-1  xl:w-[28rem] xl:h-[8rem]">
           <Image
@@ -266,7 +250,7 @@ export const NavbarComp = () => {
           </button>
         </div>
       </div>
-      {navOpen ? (
+      {navOpen && (
         <nav
           className={`${
             !navOpen
@@ -348,14 +332,14 @@ export const NavbarComp = () => {
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
                 href={"/contact"}
-                onClick={() => setPathName("/services")}
+                onClick={() => setPathName("/contact")}
               >
                 Contact Us
               </Link>
             </li>
           </ul>
         </nav>
-      ) : null}
+      )}
     </div>
   );
 };
