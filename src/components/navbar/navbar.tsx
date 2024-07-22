@@ -40,6 +40,35 @@ export const NavbarComp = () => {
   }, [pathName, current]);
 
   useEffect(() => {
+    // Load Google Translate script dynamically
+    const loadGoogleTranslate = () => {
+      const script = document.createElement("script");
+      script.src =
+        "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      script.async = true;
+      document.body.appendChild(script);
+
+      // Cleanup function
+      return () => {
+        document.body.removeChild(script);
+      };
+    };
+
+    loadGoogleTranslate();
+  }, []);
+
+  // Google Translate initialization function
+  window.googleTranslateElementInit = () => {
+    new window.google.translate.TranslateElement(
+      {
+        pageLanguage: "en",
+        layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
+      },
+      "google_translate_element"
+    );
+  };
+
+  useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.pageYOffset;
 
@@ -61,8 +90,14 @@ export const NavbarComp = () => {
         <div
           className={`${
             isScrolled ? "-translate-y-full" : "translate-y-0"
-          } flex bg-white border-b transition-transform duration-300 text-[14px] border-gray-200 justify-center items-center h-16 md:h-14 px-4 sm:px-0 h-20 pr-10  w-full`}
+          } flex bg-white border-b transition-transform duration-300 text-[14px] border-gray-200 justify-center relative items-center h-16 md:h-14 px-4 sm:px-0 h-20 pr-10  w-full`}
         >
+          <div
+            id="google_translate_element"
+            className={`${
+              isScrolled ? "hidden" : "block"
+            } h-14 border  z-[100] max-w-min mx-2 lg:mx-4`}
+          ></div>
           <p className="text-xs sm:text-sm md:text-base">
             ✨Discover Your Dream Property, Construction and Agriculture with
             Prime Homes &nbsp;
