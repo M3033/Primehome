@@ -57,7 +57,7 @@ const data = [
   },
   {
     id: 3,
-    title: "Prime Home Apartments at Airport Residence old Yundum",
+    title: "Prime Home Apartments at Airport Residence Old Yundum",
     description:
       "The Prime Residence Apartment at the Airport Residence is proposed to be sold for $64,999. Spacious luxurious Unfurnished 2 bedroom apartment,, 2 bathrooms, kitchen, dining and living room. Units are surrounded will balconies. ",
     option1: "2 bedroom",
