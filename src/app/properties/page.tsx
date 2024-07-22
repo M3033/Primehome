@@ -55,7 +55,7 @@ const data = [
     option2: "Free Cleaning service ",
     option3: "Large Balcony",
     image: "/assets/images/r2.jpeg",
-    price: " $100 per night"
+    price: " $100 per night",
   },
   {
     id: 3,
@@ -70,12 +70,12 @@ const data = [
   },
   {
     id: 4,
-    title: "Dalaba",
+    title: "Kololi sands ",
     description:
       "Luxury and modern apartment, one bedroom with large terrace or balcony. With unparalleled views and garden access. Modern-day bathroom and a high-end kitchen, Wi-Fi smart TV and room is fully air conditioning",
     option1: "1-Bedroom",
     option2: "garden access",
-    option3: "high-end kitchen",
+    option3: "High-end kitchen",
     image: "/assets/images/r4.jpeg",
     price: " £120 per night",
   },

@@ -7,6 +7,12 @@ import {
   FrequentlyAskedQuestions,
   TestimonialsComp,
 } from "@/components";
+import {
+  Disclosure,
+  DisclosureButton,
+  DisclosurePanel,
+} from "@headlessui/react";
+import { ChevronDownIcon } from "@heroicons/react/16/solid";
 import Image from "next/image";
 
 const listItems = [
@@ -40,7 +46,8 @@ const data = [
   },
   {
     id: 2,
-    title: "Metropolitan Haven",
+    title:
+      "Prime Resident Villa - 5 bedroom apartment at Airport Residence Old Yundum",
     description:
       "A chic and fully-furnished 2-bedroom apartment with panoramic city views... ",
     option1: "2-Bedroom",
@@ -50,7 +57,7 @@ const data = [
   },
   {
     id: 3,
-    title: "Rustic Retreat Cottage",
+    title: "Prime Home Apartments at Airport Residence old Yundum",
     description:
       "The Prime Residence Apartment at the Airport Residence is proposed to be sold for $64,999. Spacious luxurious Unfurnished 2 bedroom apartment,, 2 bathrooms, kitchen, dining and living room. Units are surrounded will balconies. ",
     option1: "2 bedroom",
@@ -63,21 +70,27 @@ const data = [
 const question = [
   {
     id: 1,
-    title: "Seaside Serenity Villa",
+    title: "WHAT DOES PRIME HOMES DO?",
     description:
-      "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... Read More",
+      "Prime Homes is one of the leading Real Estate Developer in the Gambia. We specialize in developing the highest quality commercial, residential and mixed-use space. Our belief in making great architecture guides our practice and we are proud to have delivered exceptional projects and excellent returns. Explore the site and discover how we can work together to develop your space.",
   },
   {
     id: 2,
-    title: "Seaside Serenity Villa",
+    title: "PRIME HOMES OFFICE LOCATION?",
     description:
-      "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... Read More",
+      "Prime Homes is located at Sukuta Traffic Lights Inco Building Our contact information’s are  220 2252662 / 5400403 Sukuta Traffic Lights Ingco Building info@primehomesltd.com www.primehomesltd.com",
   },
   {
     id: 3,
-    title: "Seaside Serenity Villa",
+    title: "DO YOU HAVE MORTGAGE PLANS",
     description:
-      "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... Read More",
+      "Yes, we do have morgan plans, 30% down payment and balance spread over an agreed period.",
+  },
+  {
+    id: 3,
+    title: "DO YOU OFFER CONTRUCTION SERVICE",
+    description:
+      "Yes, we have PRIME HOME BUILDERS which take care of all construction and construction management. Prime Home Builders is our company that builds all our houses and for our clients as well. ",
   },
 ];
 
@@ -141,6 +154,12 @@ const HomeScreen = () => {
         titleBtn="View All Testimonials"
       />
       <TestimonialsComp />
+      <FeaturedPropertiesHeading
+        title="FREAQEUNTLY ASKED QUESTIONS"
+        description=""
+        titleBtn="View All Testimonials"
+      />
+
       <FrequentlyAskedQuestions data={question} />
       <EstateJourney />
     </div>

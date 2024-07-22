@@ -1,6 +1,8 @@
+"use client";
 import Image from "next/image";
 import React from "react";
 import { Button } from "../button/button";
+import { usePathname } from "next/navigation";
 
 export const FrequentlyAskedQuestions = ({
   data = [],
@@ -17,6 +19,7 @@ export const FrequentlyAskedQuestions = ({
   btnTitle?: string;
   btnClassName?: string;
 }) => {
+  const current = usePathname();
   return (
     <div className="mx-4 xl:mx-20">
       <div
@@ -46,7 +49,7 @@ export const FrequentlyAskedQuestions = ({
               </div>
               <div className="flex gap-4 items-center">
                 <Button
-                  hrefLink="/properties"
+                  hrefLink={current === "/" ? "/about" : "/properties"}
                   title={col1 ? "Learn More" : "Read More"}
                   className={`border border-white flex-1  md:w-max  my-4 transition duration-300 ease-linear ${
                     col1
