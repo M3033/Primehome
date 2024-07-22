@@ -5,6 +5,25 @@ import Image from "next/image";
 import { Button } from "../button/button";
 import { usePathname } from "next/navigation";
 
+declare global {
+  interface Window {
+    google: {
+      translate: {
+        TranslateElement: {
+          new (
+            options: {
+              pageLanguage: string;
+              layout: any;
+            },
+            id: string
+          ): void;
+          InlineLayout: any;
+        };
+      };
+    };
+  }
+}
+
 export const NavbarComp = () => {
   const [isOpen, setIsOpen] = useState<boolean>(true);
   const [navOpen, setNavOpen] = useState<boolean>(false);
@@ -39,6 +58,25 @@ export const NavbarComp = () => {
     }
   }, [pathName, current]);
 
+  useEffect(() => {
+    // Load Google Translate script dynamically
+    const loadGoogleTranslate = () => {
+      const script = document.createElement("script");
+      script.src =
+        "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      script.async = true;
+      document.body.appendChild(script);
+
+      // Cleanup function
+      return () => {
+        document.body.removeChild(script);
+      };
+    };
+
+    loadGoogleTranslate();
+  }, []);
+
+  // Google Translate initialization function
   useEffect(() => {
     // Load Google Translate script dynamically
     const loadGoogleTranslate = () => {
