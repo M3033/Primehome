@@ -49,8 +49,6 @@ export const Footer = () => {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10   md:gap-5 xl:gap-0 2xl:gap-5 xl:w-[65%] pt-5 xl:pt-0  md:self-end">
           <div className="flex-col flex gap-4">
             <h6 className="text-gray-500">Home</h6>
-            <p>Hero Section</p>
-            <p>Features</p>
             <p>Properties</p>
             <p>Testimonials</p>
             <p>FAQ’s</p>
