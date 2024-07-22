@@ -52,10 +52,10 @@ const data = [
     id: 3,
     title: "Rustic Retreat Cottage",
     description:
-      "An elegant 3-bedroom, 2.5-bathroom townhouse in a gated community... ",
-    option1: "3-Bedroom",
-    option2: "3-Bedroom",
-    option3: "Villa",
+      "The Prime Residence Apartment at the Airport Residence is proposed to be sold for $64,999. Spacious luxurious Unfurnished 2 bedroom apartment,, 2 bathrooms, kitchen, dining and living room. Units are surrounded will balconies. ",
+    option1: "2 bedroom",
+    option2: "2 bathrooms",
+    option3: "kitchen",
     image: "/assets/images/h3.png",
   },
 ];

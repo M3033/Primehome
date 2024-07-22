@@ -1,6 +1,8 @@
-import React from "react";
+"use client";
+import React, { useState } from "react";
 import { Button } from "../button/button";
 import Image from "next/image";
+import Link from "next/link";
 
 interface IData {
   data: {
@@ -12,6 +14,7 @@ interface IData {
     option3?: string;
     headquarter?: string;
     image?: string;
+    price?: string;
   }[];
   btnTitle?: string;
   btnClassName?: string;
@@ -24,6 +27,9 @@ export const Cards: React.FC<IData> = ({
   btnClassName = "bg-white !text-black border border-black ",
   address,
 }) => {
+  const [descriptionLength, setDescriptionLength] = useState<number>(100);
+  const whatsappNumber = "+2202252662";
+
   return (
     <div className="mx-4 xl:mx-20">
       <div
@@ -41,6 +47,7 @@ export const Cards: React.FC<IData> = ({
             option3,
             headquarter,
             image,
+            price,
           }) => (
             <div
               key={id}
@@ -62,16 +69,28 @@ export const Cards: React.FC<IData> = ({
                 ) : null}
                 <h5 className="font-medium">{title}</h5>
                 <p className="py-2 text-[13px] font-medium text-gray-500">
-                  {description}
-                  <span className="text-black text-sm border-b border-black">
-                    Read More
-                  </span>
+                  {description.substring(0, descriptionLength)}
+                  {descriptionLength === 100 ? (
+                    <button
+                      onClick={() => setDescriptionLength(1000)}
+                      className="text-black text-sm border-b border-black"
+                    >
+                      Read More
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => setDescriptionLength(100)}
+                      className="text-black text-sm border-b border-black"
+                    >
+                      Close
+                    </button>
+                  )}
                 </p>
                 <div
                   className={`${
                     address
                       ? "gap-6 mt-4 !grid-cols-1 sm:!grid-cols-2"
-                      : " md:flex"
+                      : " md:flex flex-wrap"
                   } grid grid-cols-2 items-center justify-between gap-1`}
                 >
                   <p className="border px-2 min-w-max  flex-1 text-center flex items-center justify-center gap-1 border-black rounded-full text-sm py-1">
@@ -118,19 +137,25 @@ export const Cards: React.FC<IData> = ({
                   </p>
                 </div>
               </div>
-              <div className="flex justify-between items-center">
+              <div className="flex justify-between items-end flex-wrap gap-4">
                 {!address ? (
                   <div>
                     <p className="pt-6 pb-1 text-sm">Price</p>
-                    <h5 className="font-medium">$550,000</h5>
+                    <h5 className="font-medium">{price ?? "$550,000"}</h5>
                   </div>
                 ) : null}
-                <Button
-                  className={`${
-                    address ? "!w-full mt-6" : "w-auto"
-                  } self-end hover:!scale-x-105 transition-all ease-linear hover:bg-gray-100 hover:border hover:!text-black duration-300 `}
-                  title={address ? "Get Direction" : "Book Property"}
-                />
+                <Link
+                  href={`https://api.whatsapp.com/send?phone=${encodeURIComponent(
+                    whatsappNumber
+                  )}`}
+                >
+                  <Button
+                    className={`${
+                      address ? "!w-full mt-6" : "w-auto"
+                    } self-end hover:!scale-x-105 transition-all ease-linear hover:bg-gray-100 hover:border hover:!text-black duration-300 `}
+                    title={address ? "Get Direction" : "Book Property"}
+                  />
+                </Link>
               </div>
             </div>
           )

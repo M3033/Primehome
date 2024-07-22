@@ -1,3 +1,4 @@
+"use client";
 import {
   Button,
   Cards,
@@ -7,12 +8,13 @@ import {
 } from "@/components";
 import { Metadata } from "next";
 import Image from "next/image";
+import { useState } from "react";
 
-export const metadata: Metadata = {
-  title: "Properties - Prime Homes",
-  description:
-    "Prime Home Builders is a Gambian-based construction company specializing in all kinds of buildings, residential and commercial. With over 5 years of experience, we have a proven track record of delivering high-quality construction projects on time and within budget.At Prime Home Builders, we pride ourselves on our commitment to customer satisfaction and our ability to exceed our clients' expectations. Our team of skilled professionals, including architects, engineers, project managers, and tradespeople, work together seamlessly to ensure that each project is completed to the highest standards.We offer a wide range of construction services, including planning, building, and are equipped to handle projects of all sizes and complexities. Our attention to detail, dedication to safety, and commitment to excellence have earned us a reputation as one of the top construction companies in the area.",
-};
+// export const metadata: Metadata = {
+//   title: "Properties - Prime Homes",
+//   description:
+//     "Prime Home Builders is a Gambian-based construction company specializing in all kinds of buildings, residential and commercial. With over 5 years of experience, we have a proven track record of delivering high-quality construction projects on time and within budget.At Prime Home Builders, we pride ourselves on our commitment to customer satisfaction and our ability to exceed our clients' expectations. Our team of skilled professionals, including architects, engineers, project managers, and tradespeople, work together seamlessly to ensure that each project is completed to the highest standards.We offer a wide range of construction services, including planning, building, and are equipped to handle projects of all sizes and complexities. Our attention to detail, dedication to safety, and commitment to excellence have earned us a reputation as one of the top construction companies in the area.",
+// };
 
 const listItems = [
   {
@@ -35,33 +37,75 @@ const listItems = [
 const data = [
   {
     id: 1,
-    title: "Seaside Serenity Villa",
+    title: "Tanji at the Taf Estate",
     description:
-      "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... ",
-    option1: "4-Bedroom",
-    option2: "3-Bedroom",
-    option3: "Villa",
-    image: "/assets/images/p1.png",
+      "Fully furnished 2-bed home at Tanji,  2 bathroom All rooms Air-conditioned Kitchen Back yard for family functions or grills",
+    option1: "2 bathroom",
+    option2: "Air-conditioned",
+    option3: "Kitchen",
+    image: "/assets/images/r1.jpeg",
+    price: "£32 per night",
   },
   {
     id: 2,
-    title: "Metropolitan Haven",
+    title: "Bijilo WaterFront Apartments 💧",
     description:
-      "A chic and fully-furnished 2-bedroom apartment with panoramic city views... ",
-    option1: "2-Bedroom",
-    option2: "2-Bedroom",
-    option3: "Villa",
-    image: "/assets/images/h2.png",
+      "3 Bedroom Beach Side Apartment for Rent Fully furnished  Free wifi Fully AC Beach Side Laundry Machine available  Free Cleaning service  Large Balcony  Free swimming 🏊‍♂️ pool accessElectricity supply 24hrs. Come and enjoy your holiday with us where the ocean meets the sky ✨️  ",
+    option1: "Free wifi",
+    option2: "Free Cleaning service ",
+    option3: "Large Balcony",
+    image: "/assets/images/r2.jpeg",
+    price: " $100 per night"
   },
   {
     id: 3,
+    title: "Dalaba",
+    description:
+      "Prime Residence Apartment,Dalaba  Luxury Apartments 3 bedrooms3 bathrooms Fully furnished Free wifi All rooms Air-conditioned 24-hour man security with cctv surveillance 24-hour water and electricity backup",
+    option1: "3-Bedrooms",
+    option2: "3-Bathrooms",
+    option3: "Free wifi",
+    image: "/assets/images/r3.jpeg",
+    price: "$49.99 per night",
+  },
+  {
+    id: 4,
+    title: "Dalaba",
+    description:
+      "Luxury and modern apartment, one bedroom with large terrace or balcony. With unparalleled views and garden access. Modern-day bathroom and a high-end kitchen, Wi-Fi smart TV and room is fully air conditioning",
+    option1: "1-Bedroom",
+    option2: "garden access",
+    option3: "high-end kitchen",
+    image: "/assets/images/r4.jpeg",
+    price: " £120 per night",
+  },
+];
+
+const sale = [
+  {
+    id: 1,
     title: "Rustic Retreat Cottage",
     description:
-      "An elegant 3-bedroom, 2.5-bathroom townhouse in a gated community... ",
-    option1: "3-Bedroom",
-    option2: "3-Bedroom",
-    option3: "Villa",
+      "The Prime Residence Apartment at the Airport Residence is proposed to be sold for $64,999. Spacious luxurious Unfurnished 2 bedroom apartment,, 2 bathrooms, kitchen, dining and living room. Units are surrounded will balconies. ",
+    option1: "2-Bedroom",
+    option2: "2 bathrooms",
+    option3: "open kitchen...",
     image: "/assets/images/h3.png",
+    price: "$64,999",
+  },
+];
+
+const land = [
+  {
+    id: 1,
+    title: "Location- Dalaba",
+    description:
+      "Sanyang Sanchaba Estate is located within a developing community in the Sanyang District. Its approximately 500 meters from the highway. Its consist of 14 plots. 4 of which are already sold. The plots sizes are irregular. The largest size is around 442sqm at a price of D981,682 and the smallest plot is around 267sqm at a price of D570,797. ",
+    option1: "Electricity",
+    option2: "Water",
+    option3: "Street Light",
+    image: "/assets/images/land.jpeg",
+    price: "Largest - D981,682, Smallest - D570,797",
   },
 ];
 
@@ -159,6 +203,10 @@ const listOfProperties = [
 ];
 
 const Properties = () => {
+  const [option, setOption] = useState("rentals");
+  const [text, setText] = useState("rentals");
+
+  console.log(option);
   return (
     <>
       <div className="sticky top-0 z-50">
@@ -191,10 +239,24 @@ const Properties = () => {
                 <input
                   type="text"
                   placeholder="Search For A Property"
+                  onChange={(text: any) => {
+                    setText(text.target.value);
+                  }}
                   className="outline-none flex-1 text-black placeholder:text-black"
                 ></input>
                 <div className="px-4">
-                  <Button title="Find Property" className="h-[3.4rem]" />
+                  <Button
+                    title="Find Property"
+                    onClick={() => {
+                      if (text.includes("land")) {
+                        setOption("land");
+                      }
+                      if (text.includes("sale")) {
+                        setOption("sale");
+                      }
+                    }}
+                    className="h-[3.4rem]"
+                  />
                 </div>
               </div>
             </div>
@@ -224,10 +286,15 @@ const Properties = () => {
                   </div>
                   <h6>
                     &nbsp;Property Type{" "}
-                    <select name="" id="" className="border border-black rounded">
-                      <option value="">Rental</option>
-                      <option value="">Sale</option>
-                      <option value="">Land</option>
+                    <select
+                      name=""
+                      id=""
+                      onChange={(event) => setOption(event?.target.value)}
+                      className="border border-black rounded"
+                    >
+                      <option value="rental">Rental</option>
+                      <option value="sale">Sale</option>
+                      <option value="land">Land</option>
                     </select>
                   </h6>
                 </div>
@@ -279,7 +346,9 @@ const Properties = () => {
           showBtn={false}
         />
       </div>
-      <Cards data={data} />
+      <Cards
+        data={option === "land" ? land : option === "sale" ? sale : data}
+      />
       <Cards data={listOfProperties} />
 
       <EstateJourney />

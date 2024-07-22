@@ -9,6 +9,7 @@ export const NavbarComp = () => {
   const [isOpen, setIsOpen] = useState<boolean>(true);
   const [navOpen, setNavOpen] = useState<boolean>(false);
   const [pathName, setPathName] = useState<string>("");
+  const [isScrolled, setIsScrolled] = useState(false);
   const current = usePathname();
 
   const handleClose = () => {
@@ -27,6 +28,9 @@ export const NavbarComp = () => {
     if (current == "/properties") {
       setPathName("/properties");
     }
+    if (current == "/prime-home-builders") {
+      setPathName("/prime-home-builders");
+    }
     if (current == "/services") {
       setPathName("/services");
     }
@@ -35,10 +39,30 @@ export const NavbarComp = () => {
     }
   }, [pathName, current]);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.pageYOffset;
+
+      // Set the state based on scroll position
+      setIsScrolled(scrollTop > 50); // Example threshold, adjust as needed
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    // Clean up the event listener
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
-    <div className="bg-white">
+    <div className={` ${isScrolled ? "bg-transparent" : "bg-white"}`}>
       {isOpen ? (
-        <div className="flex bg-white border-b text-[14px] border-gray-200 justify-center items-center h-16 md:h-14 px-4 sm:px-0 h-20 pr-10  w-full">
+        <div
+          className={`${
+            isScrolled ? "-translate-y-full" : "translate-y-0"
+          } flex bg-white border-b transition-transform duration-300 text-[14px] border-gray-200 justify-center items-center h-16 md:h-14 px-4 sm:px-0 h-20 pr-10  w-full`}
+        >
           <p className="text-xs sm:text-sm md:text-base">
             ✨Discover Your Dream Property, Construction and Agriculture with
             Prime Homes &nbsp;
@@ -56,8 +80,12 @@ export const NavbarComp = () => {
           />
         </div>
       ) : null}
-      <div className="flex justify-between items-center pt-4 md:pt-8 pb-5 px-2  xl:px-20 -ml-4">
-        <div className="relative xl:bg-cover bg-contain h-20  md:h-24 w-[30rem] sm:w-[34rem] md:w-[24rem] ml-2 md:ml-1  xl:w-[32rem] xl:h-[8rem]">
+      <div
+        className={` ${
+          isScrolled ? "-translate-y-[200%]" : "translate-y-0"
+        } flex justify-between items-center transition-transform duration-300 pt-4 md:pt-8 pb-5 px-2  xl:px-20 -ml-4"`}
+      >
+        <div className="relative xl:bg-cover bg-contain h-20  md:h-24 w-[30rem] sm:w-[34rem] md:w-[24rem] ml-2 md:ml-1  xl:w-[28rem] xl:h-[8rem]">
           <Image
             fill
             alt={"logo"}
@@ -67,7 +95,7 @@ export const NavbarComp = () => {
           />
         </div>
         <nav className="">
-          <ul className="hidden xl:flex gap-4 self-start px-20">
+          <ul className="hidden xl:flex gap-4 self-start px-2">
             <li>
               <Link
                 onClick={() => setPathName("/")}
@@ -105,6 +133,19 @@ export const NavbarComp = () => {
                 onClick={() => setPathName("/properties")}
               >
                 Properties
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={`${
+                  current === "/prime-home-builders"
+                    ? "border-black border text-sm py-2.5  px-4 rounded-md"
+                    : "text-sm py-2.5  px-4 rounded-md capitalize"
+                }`}
+                href={"/prime-home-builders"}
+                onClick={() => setPathName("/prime-home-builders")}
+              >
+                Prime Home Builders
               </Link>
             </li>
             <li>
@@ -198,8 +239,8 @@ export const NavbarComp = () => {
                     ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
-                href={"/properties"}
-                onClick={() => setPathName("/properties")}
+                href={"/prime-home-builders"}
+                onClick={() => setPathName("/prime-home-builders")}
               >
                 Prime Home Builders
               </Link>
