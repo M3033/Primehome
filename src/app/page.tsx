@@ -3,26 +3,6 @@ import React, { useEffect } from "react";
 import { NavbarComp } from "@/components";
 import HomeScreen from "./home/page";
 
-// Declare the google namespace to avoid TypeScript errors
-declare global {
-  interface Window {
-    google: {
-      translate: {
-        TranslateElement: {
-          InlineLayout: typeof google.translate.TranslateElement.InlineLayout;
-          new (
-            options: {
-              pageLanguage: string;
-              layout: google.translate.TranslateElement.InlineLayout;
-            },
-            id: string
-          ): void;
-        };
-      };
-    };
-  }
-}
-
 const App = () => {
   useEffect(() => {
     // Load Tawk.to script dynamically
