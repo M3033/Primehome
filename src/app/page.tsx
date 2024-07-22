@@ -9,6 +9,7 @@ declare global {
     google: {
       translate: {
         TranslateElement: {
+          InlineLayout: typeof google.translate.TranslateElement.InlineLayout;
           new (
             options: {
               pageLanguage: string;
@@ -16,9 +17,6 @@ declare global {
             },
             id: string
           ): void;
-        };
-        TranslateElement: {
-          InlineLayout: typeof google.translate.TranslateElement.InlineLayout;
         };
       };
     };
@@ -46,11 +44,8 @@ const App = () => {
     loadTawkTo();
   }, []);
 
- 
-
   return (
     <>
-     
       <div className="sticky top-0 z-50">
         <NavbarComp />
       </div>
