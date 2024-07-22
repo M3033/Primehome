@@ -14,11 +14,11 @@ declare global {
           new (
             options: {
               pageLanguage: string;
-              layout: number;
+              layout: any;
             },
             id: string
           ): void;
-          InlineLayout: number;
+          InlineLayout: any;
         };
       };
     };
@@ -69,9 +69,9 @@ export const NavbarComp = () => {
       };
     };
 
-    if (!window.google || !window.google.translate) {
+    if (typeof window !== "undefined" && !window.googleTranslateElementInit) {
       loadGoogleTranslate();
-    } else {
+    } else if (typeof window !== "undefined") {
       window.googleTranslateElementInit();
     }
   }, []);
