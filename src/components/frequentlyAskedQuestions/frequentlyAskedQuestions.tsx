@@ -39,7 +39,7 @@ export const FrequentlyAskedQuestions = ({
           }) => (
             <div
               key={id}
-              className="border shadow hover:scale-105 bg-[#162B6F] text-white duration-300 ease-in-out hidden md:block last:block  rounded-md p-5"
+              className="border shadow hover:scale-105 bg-[#162B6F] text-white duration-300 ease-in-out md:block last:block  rounded-md p-5"
             >
               <div className="pt-5 md:flex-1">
                 <h5 className="font-medium">{title}</h5>

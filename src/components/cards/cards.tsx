@@ -51,7 +51,7 @@ export const Cards: React.FC<IData> = ({
           }) => (
             <div
               key={id}
-              className="border md:block hidden last:block hover:scale-105 cursor-pointer duration-500 ease-out hover:shadow-lg hover:border-gray-200 border-black rounded-md p-5"
+              className="border block hover:scale-105 cursor-pointer duration-500 ease-out hover:shadow-lg hover:border-gray-200 border-black rounded-md p-5"
             >
               <div className="text-sm mt-5 mb-3">{headquarter}</div>
               <div>

@@ -213,7 +213,7 @@ const Properties = () => {
         <NavbarComp />
       </div>
       <div className="relative">
-        <div className="relative h-[55.5vh] sm:h-[50vh] md:h-[60vh] mb-[6.5rem] md:mb-0 xl:h-[110vh] w-full">
+        <div className="relative h-[80.5vh] sm:h-[80vh] md:h-[60vh] mb-[6.5rem] md:mb-0 xl:h-[110vh] w-full">
           <Image
             fill
             alt={"close"}
@@ -233,16 +233,16 @@ const Properties = () => {
             properties, each offering a unique story and a chance to redefine
             your life. With categories to suit every dreamer, your journey
           </p>
-          <div className="md:flex hidden justify-center flex-col items-center min-w-[80vw]">
-            <div className="sm:mt-14 min-w-[70vw] md:mt-8 grid-cols-2 grid sm:flex border-[10px] rounded-t-xl border-black items-center justify-center gap-5">
-              <div className="text-black shadow flex-1  bg-white border h-[5.7rem] gap-100 flex  justify-between items-center border-black rounded-md pl-2 sm:pl-5 py-10">
+          <div className="md:flex justify-center flex-col items-center bg-white rounded-xl xl:w-[80vw]">
+            <div className="sm:mt-14 min-w-[70vw] md:mt-8 grid-cols-2 grid sm:flex border-[10px] rounded-t-xl border-black items-center justify-center md:justify-between  gap-5">
+              <div className="text-black md:shadow  flex-1 md:w-[45vw] xl:w-[55vw] md:flex-none  bg-white border h-2 md:h-[5.7rem] gap-100 flex  justify-between items-center md:border-black rounded-md pl-2 sm:pl-5 py-10">
                 <input
                   type="text"
                   placeholder="Search For A Property"
                   onChange={(text: any) => {
                     setText(text.target.value);
                   }}
-                  className="outline-none flex-1 text-black placeholder:text-black"
+                  className="outline-none flex-1 text-black placeholder:text-black min-w-full md:min-w-full"
                 ></input>
                 <div className="px-4">
                   <Button
@@ -255,14 +255,14 @@ const Properties = () => {
                         setOption("sale");
                       }
                     }}
-                    className="h-[3.4rem]"
+                    className="md:h-[3.4rem] h-10 min-w-max md:max-w-full"
                   />
                 </div>
               </div>
             </div>
             <div className="grid-cols-2 min-w-full  grid sm:flex items-center justify-center gap-5">
-              <div className="text-black shadow flex-1  bg-white border h-[5.7rem]  flex  justify-between items-center border-black rounded-xl px-4 py-10">
-                <div className="flex items-center">
+              <div className="text-black shadow flex-1  bg-white border h-[5.7rem]  flex  justify-between items-center md:border-black rounded-xl sm:rounded-none px-4 py-10">
+                <div className="hidden md:flex items-center">
                   <div className="relative h-7 w-7 ">
                     <Image
                       fill
@@ -274,7 +274,7 @@ const Properties = () => {
                   </div>
                   <h6>&nbsp;Location</h6>
                 </div>
-                <div className="flex items-center">
+                <div className="flex items-center min-w-max flex-1 sm:flex-none">
                   <div className="relative h-7 w-7 ">
                     <Image
                       fill
@@ -298,7 +298,7 @@ const Properties = () => {
                     </select>
                   </h6>
                 </div>
-                <div className="flex items-center">
+                <div className="hidden md:flex items-center">
                   <div className="relative h-7 w-7 ">
                     <Image
                       fill
@@ -310,7 +310,7 @@ const Properties = () => {
                   </div>
                   <h6>&nbsp;Pricing Range</h6>
                 </div>
-                <div className="flex items-center">
+                <div className="hidden md:flex items-center">
                   <div className="relative h-7 w-7 ">
                     <Image
                       fill
@@ -322,7 +322,7 @@ const Properties = () => {
                   </div>
                   <h6>&nbsp;Property Size</h6>
                 </div>
-                <div className="flex items-center">
+                <div className="hidden md:flex items-center">
                   <div className="relative h-7 w-7 ">
                     <Image
                       fill

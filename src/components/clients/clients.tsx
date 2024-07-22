@@ -24,7 +24,7 @@ export const Clients = () => {
         {data.map(({ id, title }) => (
           <div
             key={id}
-            className="border border-black lg:last:block last:hidden bg-black text-white rounded-2xl"
+            className="border border-black block bg-black text-white rounded-2xl"
           >
             <div className="border rounded-2xl m-2 px-2 border-gray-800">
               <div className="lg:flex items-center justify-between lg:p-10 p-2">
