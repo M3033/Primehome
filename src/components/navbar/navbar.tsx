@@ -124,18 +124,16 @@ export const NavbarComp = () => {
 
   return (
     <div className={` ${isScrolled ? "bg-transparent" : ""}`}>
+      <div
+        id="google_translate_element"
+        className={`md:h-14 h-10 border bg-[#162B6F] border-[#162B6F] shadow-md  overflow-hidden fixed top-10 right-0 md:right-10 lg:right-10 z-[100] min-w-32 md:min-w-40 md:w-40 w-32  flex justify-center mx-2 lg:mx-4`}
+      ></div>
       {isOpen ? (
         <div
           className={`${
             isScrolled ? "-translate-y-full" : "translate-y-0"
           } flex bg-white border-b transition-transform duration-300 text-[14px] border-gray-200 justify-center relative items-center h-16 md:h-14 px-4 sm:px-0 h-20 pr-10  w-full`}
         >
-          <div
-            id="google_translate_element"
-            className={`${
-              isScrolled ? "hidden" : "block"
-            } h-14 border  overflow-hidden z-[100] max-w-min mx-2 lg:mx-4`}
-          ></div>
           <p className="text-xs sm:text-sm md:text-base">
             ✨Discover Your Dream Property, Construction and Agriculture with
             Prime Homes &nbsp;
