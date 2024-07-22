@@ -39,20 +39,25 @@ export const NavbarComp = () => {
   };
 
   useEffect(() => {
-    if (current === "/") {
+    if (current == "/") {
       setPathName("Home");
-    } else if (current === "/about") {
+    }
+    if (current == "/about") {
       setPathName("/about");
-    } else if (current === "/properties") {
+    }
+    if (current == "/properties") {
       setPathName("/properties");
-    } else if (current === "/prime-home-builders") {
+    }
+    if (current == "/prime-home-builders") {
       setPathName("/prime-home-builders");
-    } else if (current === "/services") {
+    }
+    if (current == "/services") {
       setPathName("/services");
-    } else if (current === "/contact") {
+    }
+    if (current == "/contact") {
       setPathName("/contact");
     }
-  }, [current]);
+  }, [pathName, current]);
 
   useEffect(() => {
     // Load Google Translate script dynamically
@@ -69,23 +74,37 @@ export const NavbarComp = () => {
       };
     };
 
-    if (typeof window !== "undefined" && !window.googleTranslateElementInit) {
-      loadGoogleTranslate();
-    } else if (typeof window !== "undefined") {
-      window.googleTranslateElementInit();
-    }
+    loadGoogleTranslate();
   }, []);
 
   // Google Translate initialization function
-  window.googleTranslateElementInit = () => {
-    new window.google.translate.TranslateElement(
-      {
-        pageLanguage: "en",
-        layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
-      },
-      "google_translate_element"
-    );
-  };
+  useEffect(() => {
+    // Load Google Translate script dynamically
+    const loadGoogleTranslate = () => {
+      const script = document.createElement("script");
+      script.src =
+        "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      script.async = true;
+      document.body.appendChild(script);
+
+      // Cleanup function
+      return () => {
+        document.body.removeChild(script);
+      };
+    };
+
+    loadGoogleTranslate();
+    // Google Translate initialization function
+    window.googleTranslateElementInit = () => {
+      new window.google.translate.TranslateElement(
+        {
+          pageLanguage: "en",
+          layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
+        },
+        "google_translate_element"
+      );
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -104,12 +123,8 @@ export const NavbarComp = () => {
   }, []);
 
   return (
-    <div
-      className={`fixed top-0 left-0 right-0 z-50 ${
-        isScrolled ? "bg-transparent" : ""
-      }`}
-    >
-      {isOpen && (
+    <div className={` ${isScrolled ? "bg-transparent" : ""}`}>
+      {isOpen ? (
         <div
           className={`${
             isScrolled ? "-translate-y-full" : "translate-y-0"
@@ -119,10 +134,10 @@ export const NavbarComp = () => {
             id="google_translate_element"
             className={`${
               isScrolled ? "hidden" : "block"
-            } h-14 border  z-[100] max-w-min mx-2 lg:mx-4`}
+            } h-14 border  overflow-hidden z-[100] max-w-min mx-2 lg:mx-4`}
           ></div>
           <p className="text-xs sm:text-sm md:text-base">
-            ✨ Discover Your Dream Property, Construction and Agriculture with
+            ✨Discover Your Dream Property, Construction and Agriculture with
             Prime Homes &nbsp;
             <Link href={"/about"} className="underline">
               Learn More
@@ -137,11 +152,11 @@ export const NavbarComp = () => {
             src="/assets/images/close.png"
           />
         </div>
-      )}
+      ) : null}
       <div
-        className={`${
+        className={` ${
           isScrolled ? "-translate-y-[200%]" : "translate-y-0"
-        } flex justify-between -mb-40 items-center transition-transform duration-300 pb-5 px-2  xl:px-20 -ml-4`}
+        } flex justify-between -mb-40 items-center transition-transform duration-300 pb-5 px-2  xl:px-20 -ml-4"`}
       >
         <div className="relative xl:bg-cover bg-contain h-20  md:h-24 w-[30rem] sm:w-[34rem] md:w-[24rem] ml-2 md:ml-1  xl:w-[28rem] xl:h-[8rem]">
           <Image
@@ -250,7 +265,7 @@ export const NavbarComp = () => {
           </button>
         </div>
       </div>
-      {navOpen && (
+      {navOpen ? (
         <nav
           className={`${
             !navOpen
@@ -332,14 +347,14 @@ export const NavbarComp = () => {
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
                 href={"/contact"}
-                onClick={() => setPathName("/contact")}
+                onClick={() => setPathName("/services")}
               >
                 Contact Us
               </Link>
             </li>
           </ul>
         </nav>
-      )}
+      ) : null}
     </div>
   );
 };
