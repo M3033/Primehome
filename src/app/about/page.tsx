@@ -40,7 +40,7 @@ const AboutUs = () => {
       <div className="sticky top-0 z-50">
         <NavbarComp />
       </div>
-      <div className="flex flex-col-reverse lg:flex-row items-center">
+      <div className="flex flex-col-reverse md:mt-40 mt-20 lg:flex-row items-center">
         <div className="lg:w-1/2 -mt-20 md:-mt-0">
           <div className="">
             <FeaturedPropertiesHeading

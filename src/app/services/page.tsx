@@ -257,7 +257,7 @@ const Services = () => {
         <NavbarComp />
       </div>
       <div className="relative">
-        <div className="relative h-[33vh] xl:h-[65vh] w-full">
+        <div className="relative h-[120.5vh] sm:h-[120vh] md:h-[60vh] mb-[6.5rem] md:mb-0 xl:h-[80vh] w-full">
           <Image
             fill
             alt={"close"}
@@ -267,7 +267,7 @@ const Services = () => {
           />
           <div className="w-full h-full bg-black/50 absolute" />
         </div>
-        <div className="absolute top-10 xl:top-20 sm:top-10 md:top-18 xl:left-20 px-4 md:0 lg:right-60 xl:w-1/2">
+        <div className="absolute top-44 xl:top-44 sm:top-10 md:top-40 xl:left-20 px-4 md:0 lg:right-60 xl:w-1/2">
           <h1 className="text-white font-bold text-2xl sm:text-4xl sm:leading-[52px] font-sans">
             Elevate Your Real Prime Homes Experience
           </h1>

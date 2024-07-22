@@ -213,7 +213,7 @@ const Properties = () => {
         <NavbarComp />
       </div>
       <div className="relative">
-        <div className="relative h-[32vh] sm:h-[80vh] mb-[6.5rem] md:mb-0 md:h-screen w-full">
+        <div className="relative h-[55.5vh] sm:h-[50vh] md:h-[60vh] mb-[6.5rem] md:mb-0 xl:h-[110vh] w-full">
           <Image
             fill
             alt={"close"}
@@ -223,7 +223,7 @@ const Properties = () => {
           />
           <div className="w-full h-full bg-black/50 absolute" />
         </div>
-        <div className="absolute top-16 sm:top-16 md:top-20 left-4 right-4 xl:left-20 xl:right-20 xl:w-1/2">
+        <div className="absolute top-44 xl:top-40 sm:top-10 md:top-40 xl:left-20 px-4 md:0 lg:right-60 xl:w-1/2">
           <h1 className="text-white font-bold text-xl sm:text-3xl md:text-4xl md:leading-[52px] font-sans">
             Find Your Dream Property
           </h1>

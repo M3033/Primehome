@@ -56,7 +56,7 @@ export const NavbarComp = () => {
   }, []);
 
   return (
-    <div className={` ${isScrolled ? "bg-transparent" : "bg-white"}`}>
+    <div className={` ${isScrolled ? "bg-transparent" : ""}`}>
       {isOpen ? (
         <div
           className={`${
@@ -83,7 +83,7 @@ export const NavbarComp = () => {
       <div
         className={` ${
           isScrolled ? "-translate-y-[200%]" : "translate-y-0"
-        } flex justify-between items-center transition-transform duration-300 pt-4 md:pt-8 pb-5 px-2  xl:px-20 -ml-4"`}
+        } flex justify-between -mb-40 items-center transition-transform duration-300 pb-5 px-2  xl:px-20 -ml-4"`}
       >
         <div className="relative xl:bg-cover bg-contain h-20  md:h-24 w-[30rem] sm:w-[34rem] md:w-[24rem] ml-2 md:ml-1  xl:w-[28rem] xl:h-[8rem]">
           <Image
@@ -95,13 +95,15 @@ export const NavbarComp = () => {
           />
         </div>
         <nav className="">
-          <ul className="hidden xl:flex gap-4 self-start px-2">
+          <ul className="hidden xl:flex gap-4 text-white self-start px-2">
             <li>
               <Link
                 onClick={() => setPathName("/")}
                 className={`${
                   current === "/"
-                    ? "border-black border text-sm py-2.5  px-4 rounded-md"
+                    ? "border-white border text-sm py-2.5  px-4 rounded-md"
+                    : current === "/about"
+                    ? "!text-black"
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
                 href={"/"}
@@ -115,7 +117,7 @@ export const NavbarComp = () => {
                 href={"/about"}
                 className={`${
                   current === "/about"
-                    ? "border-black border text-sm py-2.5  px-4 rounded-md"
+                    ? "border-black !text-black border text-sm py-2.5  px-4 rounded-md"
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
               >
@@ -126,7 +128,9 @@ export const NavbarComp = () => {
               <Link
                 className={`${
                   current === "/properties"
-                    ? "border-black border text-sm py-2.5  px-4 rounded-md"
+                    ? "border-white border text-sm py-2.5  px-4 rounded-md"
+                    : current === "/about"
+                    ? "!text-black"
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
                 href={"/properties"}
@@ -139,7 +143,9 @@ export const NavbarComp = () => {
               <Link
                 className={`${
                   current === "/prime-home-builders"
-                    ? "border-black border text-sm py-2.5  px-4 rounded-md"
+                    ? "border-white border text-sm py-2.5  px-4 rounded-md"
+                    : current === "/about"
+                    ? "!text-black"
                     : "text-sm py-2.5  px-4 rounded-md capitalize"
                 }`}
                 href={"/prime-home-builders"}
@@ -152,7 +158,9 @@ export const NavbarComp = () => {
               <Link
                 className={`${
                   current === "/services"
-                    ? "border-black border text-sm py-2.5  px-4 rounded-md"
+                    ? "border-white border text-sm py-2.5  px-4 rounded-md"
+                    : current === "/about"
+                    ? "!text-black"
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}
                 href={"/services"}
@@ -173,7 +181,7 @@ export const NavbarComp = () => {
           </button>
           <button
             onClick={() => setNavOpen((prev) => !prev)}
-            className="relative xl:bg-cover md:hidden bg-contain h-8 w-8"
+            className="relative xl:bg-cover xl:hidden bg-contain h-8 w-8"
           >
             <Image
               fill
@@ -189,10 +197,10 @@ export const NavbarComp = () => {
           className={`${
             !navOpen
               ? "-translate-x-3.5"
-              : "translate-x-0 min-h-screen fixed transition-all transform ease-linear duration-500 bg-white sm:px-20 sm:w-1/2 w-[80%] h-screen"
+              : "translate-x-0 min-h-screen top-0 left-0 fixed transition-all transform ease-linear duration-500 bg-white sm:px-20 sm:w-1/2 w-[80%] h-screen"
           }`}
         >
-          <ul className="xl:hidden flex flex-col gap-10 h-full pt-4 overflow-y-scroll">
+          <ul className="xl:hidden flex flex-col pt-20 gap-10 h-full">
             <li>
               <Link
                 className={`${
@@ -235,7 +243,7 @@ export const NavbarComp = () => {
             <li>
               <Link
                 className={`${
-                  current === "/properties"
+                  current === "/prime-home-builders"
                     ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
                     : "text-sm py-2.5  px-4 rounded-md"
                 }`}

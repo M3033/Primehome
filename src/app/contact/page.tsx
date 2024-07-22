@@ -69,7 +69,7 @@ const ContactScreen = () => {
         <NavbarComp />
       </div>
       <div className="relative">
-        <div className="relative h-[50vh] sm:h-[50vh] xl:h-screen w-full">
+        <div className="relative h-[60.5vh] sm:h-[50vh] md:h-[60vh] xl:h-[80vh] w-full">
           <Image
             fill
             alt={"close"}
@@ -79,7 +79,7 @@ const ContactScreen = () => {
           />
           <div className="w-full h-full bg-black/50 absolute" />
         </div>
-        <div className="absolute top-24 xl:top-20 sm:top-40 md:top-18 xl:left-20 px-4 md:0 lg:right-60 xl:w-1/2">
+        <div className="absolute top-44 xl:top-44 sm:top-10 md:top-40 xl:left-20 px-4 md:0 lg:right-60 xl:w-1/2">
           <h1 className="text-white font-bold text-xl sm:text-3xl sm:leading-[52px] font-sans">
             Discover Your Dream Property, Construction and Agriculture with
             Prime Homes

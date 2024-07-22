@@ -84,7 +84,7 @@ const question = [
 const HomeScreen = () => {
   return (
     <div className="relative">
-      <div className="relative h-[76.5vh] sm:h-[50vh] md:h-[60vh] mb-[6.5rem] md:mb-0 xl:h-screen w-full">
+      <div className="relative h-[120.5vh] sm:h-[120vh] md:h-[60vh] mb-[6.5rem] md:mb-0 xl:h-[110vh] w-full">
         <Image
           fill
           alt={"close"}
@@ -94,7 +94,7 @@ const HomeScreen = () => {
         />
         <div className="w-full h-full bg-black/50 absolute" />
       </div>
-      <div className="absolute top-10 xl:top-20 sm:top-10 md:top-18 xl:left-20 px-4 md:0 lg:right-60 xl:w-1/2">
+      <div className="absolute top-44 xl:top-40 sm:top-10 md:top-40 xl:left-20 px-4 md:0 lg:right-60 xl:w-1/2">
         <h1 className="text-white font-bold text-2xl sm:text-4xl sm:leading-[52px] font-sans">
           Discover Your Dream Property, Construction and Agriculture with Prime
           Homes
