@@ -79,7 +79,7 @@ const sale = [
 const land = [
   {
     id: 1,
-    title: "Location- Dalaba",
+    title: "Location- Sanyang",
     description:
       "Sanyang Sanchaba Estate is located within a developing community in the Sanyang District. Its approximately 500 meters from the highway. Its consist of 14 plots. 4 of which are already sold. The plots sizes are irregular. The largest size is around 442sqm at a price of D981,682 and the smallest plot is around 267sqm at a price of D570,797. ",
     option1: "Electricity",
@@ -276,19 +276,21 @@ const Properties = () => {
           showBtn={false}
         />
       </div>
-      <div className="relative">
+      <div className="relative w-full overflow-hidden">
         <Cards
           noSlideButton={true}
           slide={option === "sale" || text === "sale"}
           data={option === "land" ? land : option === "sale" ? sale : data}
         />
         {option === "sale" || text === "sale" ? (
-          <div className="">
+          <div className="lg:absolute -top-0 z-40 w-full left-[25rem]">
             <Cards noSlideButton={true} data={dalaba} />
           </div>
         ) : null}
         {option === "rentals" ? (
-          <Cards slide={false} kololiSand={true} data={kololiSand} />
+          <div className="lg:absolute -top-0 z-40 w-full left-[25rem]">
+            <Cards slide={false} kololiSand={true} data={kololiSand} />
+          </div>
         ) : null}
         {option === "rentals" ? (
           <Cards
@@ -300,13 +302,15 @@ const Properties = () => {
         ) : null}
         <div>
           {option === "rentals" ? (
-            <Cards
-              slide={false}
-              kololiSand={false}
-              relaxWater={false}
-              tanji={true}
-              data={tanjiFont}
-            />
+            <div className="lg:absolute -top-0 z-40 w-full left-[50rem]">
+              <Cards
+                slide={false}
+                kololiSand={false}
+                relaxWater={false}
+                tanji={true}
+                data={tanjiFont}
+              />
+            </div>
           ) : null}
         </div>
       </div>

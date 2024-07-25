@@ -171,10 +171,10 @@ export const Cards: React.FC<IData> = ({
   const whatsappNumber = "+2202252662";
 
   return (
-    <div className="mx-4 xl:mx-20">
+    <div className="mx-4 relative xl:mx-20">
       <div
-        className={`grid md:grid-cols-1 lg:grid-cols-2 bg-red- ${
-          address ? "xl:grid-cols-2" : "xl:grid-cols-3 "
+        className={`grid md:grid-cols-1 w lg:grid-cols-2 ${
+          address ? "xl:grid-cols-2" : "xl:grid-cols-3"
         }   pb-10  gap-5 mb-5 ${noSlideButton ? "" : "border-b border-black"}`}
       >
         {data?.map(
@@ -191,7 +191,11 @@ export const Cards: React.FC<IData> = ({
           }) => (
             <div
               key={id}
-              className={`border block hover:scale-105  cursor-pointer duration-500 ease-out hover:shadow-lg hover:border-gray-200 border-black rounded-md p-5`}
+              className={`border block hover:scale-105 ${
+                slide || kololiSand || relaxWater || tanji
+                  ? "max-w-[21rem] md:max-w-full"
+                  : ""
+              }  cursor-pointer duration-500 ease-out hover:shadow-lg hover:border-gray-200 border-black rounded-md p-5`}
             >
               <div className="text-sm mt-5 mb-3">{headquarter}</div>
               <div>
@@ -210,7 +214,7 @@ export const Cards: React.FC<IData> = ({
                 {slide ? (
                   <Slide>
                     {slideImages.map((slideImage, index) => (
-                      <div className="" key={index}>
+                      <div className="max-h-60" key={index}>
                         <div
                           style={{
                             ...divStyle,
