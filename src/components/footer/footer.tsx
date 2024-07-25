@@ -97,7 +97,9 @@ export const Footer = () => {
         <div className="md:flex items-center text-sm md:text-base leading-relaxed md:leading-normal">
           <h6>
             Copyright {currentYear} &copy; Prime Homes. Designed by{" "}
-            <Link href="https://haawi-tech.com/">Haawi Technologies.</Link>
+            <a target="_black" href="https://haawi-tech.com/">
+              Haawi Technologies.
+            </a>
           </h6>{" "}
           &nbsp; &nbsp;
           <h6>Terms & Conditions</h6>
