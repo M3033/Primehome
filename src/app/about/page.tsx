@@ -116,7 +116,7 @@ const listItems = [
   },
   {
     id: 1,
-    title: "16+",
+    title: "3+",
     description: "Years of Experience",
   },
 ];
