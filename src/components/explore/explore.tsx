@@ -1,4 +1,6 @@
+"use client";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import React from "react";
 
 const listItems = [
@@ -25,13 +27,20 @@ const listItems = [
 ];
 
 export const ExploreComp = () => {
+  const current = usePathname();
   return (
     <div className="border-gray-100  border-y-[10px]">
-      <div className="grid grid-cols-2 border md:border-none border-black rounded-md p-2 md:grid-cols-3 lg:grid-cols-4 items-center justify-between mx-4 xl:mx-20 my-6 gap-5">
+      <div
+        className={`grid grid-cols-2 border md:border-none  ${
+          current === "/" ? "lg:grid-cols-3" : "lg:grid-cols-4 "
+        }  border-black rounded-md p-2 md:grid-cols-3  items-center justify-between mx-4 xl:mx-20 my-6 gap-5`}
+      >
         {listItems.map(({ id, title, imagePath }) => (
           <div
             key={id}
-            className="border hover:scale-105 duration-500 ease-linear cursor-pointer flex-1 border-black py-3 h-[9rem] flex flex-col items-center justify-center relative rounded-md"
+            className={`border hover:scale-105 duration-500 ease-linear cursor-pointer flex-1 border-black py-3 h-[9rem] flex flex-col items-center justify-center relative rounded-md  ${
+              current === "/" ? "last:hidden" : ""
+            } `}
           >
             <Image
               width={14}

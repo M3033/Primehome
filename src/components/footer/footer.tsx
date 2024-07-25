@@ -48,24 +48,47 @@ export const Footer = () => {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10   md:gap-5 xl:gap-0 2xl:gap-5 xl:w-[65%] pt-5 xl:pt-0  md:self-end">
           <div className="flex-col flex gap-4">
-            <h6 className="text-gray-500">Home</h6>
-            <p>Properties</p>
-            <p>Testimonials</p>
-            <p>FAQ’s</p>
+            <Link href={"/"}>
+              <h6 className="text-gray-500">Home</h6>
+            </Link>
+            <Link href={"/properties"}>
+              <p>Properties</p>
+            </Link>
+            <Link href={"/"}>
+              <p>Testimonials</p>
+            </Link>
+            <Link href={"/"}>
+              <p>FAQ’s</p>
+            </Link>
           </div>
           <div className="flex-col flex gap-4">
-            <h6 className="text-gray-500">About Us</h6>
-            <p>Our Works</p>
-            <p>Our Team</p>
-            <p>Our Clients</p>
+            <Link href={"/about"}>
+              <h6 className="text-gray-500">About Us</h6>
+            </Link>
+            <Link href={"/about"}>
+              {" "}
+              <p>Our Works</p>
+            </Link>
+            <Link href={"/about"}>
+              <p>Our Team</p>
+            </Link>
+            <Link href={"/"}>
+              <p>Our Clients</p>
+            </Link>
           </div>
           <div className="flex-col flex gap-4">
-            <h6 className="text-gray-500">Contact Us</h6>
+            <Link href={"/contact"}>
+              <h6 className="text-gray-500">Contact Us</h6>
+            </Link>
             <Link href={"/contact"}>Contact Form</Link>
-            <p>Our Offices</p>
+            <Link href={"/"}>
+              <p>Our Offices</p>
+            </Link>
           </div>
           <div className="flex-col flex gap-4 min-w-max">
-            <h6 className="text-gray-500">Services</h6>
+            <Link href={"/services"}>
+              <h6 className="text-gray-500">Services</h6>
+            </Link>
             <p>Property Management</p>
           </div>
         </div>
