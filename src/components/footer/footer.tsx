@@ -95,13 +95,7 @@ export const Footer = () => {
       </div>
       <div className="mx-4 xl:mx-20 pt-10 pb-5 xl:py-10 flex-col xl:flex items-center md:items-start   text-center xl:text-left justify-between">
         <div className="md:flex items-center text-sm md:text-base leading-relaxed md:leading-normal">
-          <h6>
-            Copyright {currentYear} &copy; Prime Homes. Designed by{" "}
-            <a target="_black" href="https://haawi-tech.com/">
-              Haawi Technologies.
-            </a>
-          </h6>{" "}
-          &nbsp; &nbsp;
+          <h6>Copyright {currentYear} &copy; Prime Homes</h6> &nbsp; &nbsp;
           <h6>Terms & Conditions</h6>
         </div>
         <div className="flex items-center justify-center md:justify-start mt-5 md:mt-0 md:gap-4">
