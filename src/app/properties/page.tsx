@@ -276,35 +276,39 @@ const Properties = () => {
           showBtn={false}
         />
       </div>
-      <Cards
-        noSlideButton={true}
-        slide={option === "sale" || text === "sale"}
-        data={option === "land" ? land : option === "sale" ? sale : data}
-      />
-      {option === "sale" || text === "sale" ? (
-        <Cards noSlideButton={true} data={dalaba} />
-      ) : null}
-      {option === "rentals" ? (
-        <Cards slide={false} kololiSand={true} data={kololiSand} />
-      ) : null}
-      {option === "rentals" ? (
+      <div className="relative">
         <Cards
-          slide={false}
-          kololiSand={false}
-          relaxWater={true}
-          data={waterFont}
+          noSlideButton={true}
+          slide={option === "sale" || text === "sale"}
+          data={option === "land" ? land : option === "sale" ? sale : data}
         />
-      ) : null}
-      <div>
+        {option === "sale" || text === "sale" ? (
+          <div className="">
+            <Cards noSlideButton={true} data={dalaba} />
+          </div>
+        ) : null}
+        {option === "rentals" ? (
+          <Cards slide={false} kololiSand={true} data={kololiSand} />
+        ) : null}
         {option === "rentals" ? (
           <Cards
             slide={false}
             kololiSand={false}
-            relaxWater={false}
-            tanji={true}
-            data={tanjiFont}
+            relaxWater={true}
+            data={waterFont}
           />
         ) : null}
+        <div>
+          {option === "rentals" ? (
+            <Cards
+              slide={false}
+              kololiSand={false}
+              relaxWater={false}
+              tanji={true}
+              data={tanjiFont}
+            />
+          ) : null}
+        </div>
       </div>
 
       <EstateJourney />

@@ -173,7 +173,7 @@ export const Cards: React.FC<IData> = ({
   return (
     <div className="mx-4 xl:mx-20">
       <div
-        className={`grid md:grid-cols-1 lg:grid-cols-2 ${
+        className={`grid md:grid-cols-1 lg:grid-cols-2 bg-red- ${
           address ? "xl:grid-cols-2" : "xl:grid-cols-3 "
         }   pb-10  gap-5 mb-5 ${noSlideButton ? "" : "border-b border-black"}`}
       >
@@ -191,7 +191,7 @@ export const Cards: React.FC<IData> = ({
           }) => (
             <div
               key={id}
-              className={`border block hover:scale-105 cursor-pointer duration-500 ease-out hover:shadow-lg hover:border-gray-200 border-black rounded-md p-5`}
+              className={`border block hover:scale-105  cursor-pointer duration-500 ease-out hover:shadow-lg hover:border-gray-200 border-black rounded-md p-5`}
             >
               <div className="text-sm mt-5 mb-3">{headquarter}</div>
               <div>
