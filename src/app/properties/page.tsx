@@ -8,7 +8,7 @@ import {
 } from "@/components";
 import { Metadata } from "next";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // export const metadata: Metadata = {
 //   title: "Properties - Prime Homes",
@@ -135,6 +135,12 @@ const tanjiFont = [
 const Properties = () => {
   const [option, setOption] = useState("rentals");
   const [text, setText] = useState("rentals");
+  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false);
+    }, 3000);
+  }, [loading]);
 
   console.log(option);
   return (
@@ -176,8 +182,9 @@ const Properties = () => {
                 ></input>
                 <div className="px-4">
                   <Button
-                    title="Find Property"
+                    title={loading ? "Loading..." : "Find Property"}
                     onClick={() => {
+                      setLoading(true);
                       if (text.includes("land")) {
                         setOption("land");
                       }
@@ -279,8 +286,19 @@ const Properties = () => {
       <div className="relative w-full overflow-hidden">
         <Cards
           noSlideButton={true}
-          slide={option === "sale" || text === "sale"}
-          data={option === "land" ? land : option === "sale" ? sale : data}
+          slide={
+            option === "sale" ||
+            text === "sale" ||
+            text.includes("$64,999$49.99")
+          }
+          data={
+            option === "land" ||
+            text.includes("D570,797D981,682SmallestLargest")
+              ? land
+              : option === "sale"
+              ? sale
+              : data
+          }
         />
         {option === "sale" || text === "sale" ? (
           <div className="lg:absolute -top-0 z-40 w-full left-[25rem]">
