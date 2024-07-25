@@ -1,4 +1,5 @@
 import {
+  Cards,
   Clients,
   EstateJourney,
   FeaturedPropertiesHeading,
@@ -15,6 +16,92 @@ export const metadata: Metadata = {
   description:
     "Prime Home Builders is a Gambian-based construction company specializing in all kinds of buildings, residential and commercial. With over 5 years of experience, we have a proven track record of delivering high-quality construction projects on time and within budget.At Prime Home Builders, we pride ourselves on our commitment to customer satisfaction and our ability to exceed our clients' expectations. Our team of skilled professionals, including architects, engineers, project managers, and tradespeople, work together seamlessly to ensure that each project is completed to the highest standards.We offer a wide range of construction services, including planning, building, and are equipped to handle projects of all sizes and complexities. Our attention to detail, dedication to safety, and commitment to excellence have earned us a reputation as one of the top construction companies in the area.",
 };
+
+const ourWork = [
+  {
+    id: 14,
+    title: "Under construction at Old Yundum",
+    description: "... ",
+    option1: "Construction",
+    option2: " By Prime Home Builders ",
+    option3: "Villa",
+    image: "/assets/images/c13.jpg",
+    price: "...",
+  },
+  {
+    id: 15,
+    title: "Under construction at Old Yundum",
+    description: "... ",
+    option1: "Construction",
+    option2: " By Prime Home Builders ",
+    option3: "Villa",
+    image: "/assets/images/c14.jpg",
+    price: "...",
+  },
+  {
+    id: 17,
+    title: "Under construction at Old Yundum",
+    description: "... ",
+    option1: "Construction",
+    option2: " By Prime Home Builders ",
+    option3: "Villa",
+    image: "/assets/images/c16.jpg",
+    price: "...",
+  },
+  {
+    id: 19,
+    title: "Under construction at Old Yundum",
+    description: "... ",
+    option1: "Construction",
+    option2: " By Prime Home Builders ",
+    option3: "Villa",
+    image: "/assets/images/c18.jpg",
+    price: "...",
+  },
+  {
+    id: 20,
+    title: "Under construction at Old Yundum",
+    description: "... ",
+    option1: "Construction",
+    option2: " By Prime Home Builders ",
+    option3: "Villa",
+    image: "/assets/images/c19.jpg",
+    price: "...",
+  },
+  {
+    id: 22,
+    title: "Under construction at Old Yundum",
+    description: "... ",
+    option1: "Construction",
+    option2: " By Prime Home Builders ",
+    option3: "Villa",
+    image: "/assets/images/c21.jpg",
+    price: "...",
+  },
+];
+
+const data = [
+  {
+    id: 2,
+    title: "Under construction at Old Yundum",
+    description: "... ",
+    option1: "Construction",
+    option2: " By Prime Home Builders ",
+    option3: "Villa",
+    image: "/assets/images/c22.jpg",
+    price: "...",
+  },
+  {
+    id: 3,
+    title: "Under construction at Old Yundum",
+    description: "... ",
+    option1: "Construction",
+    option2: " By Prime Home Builders ",
+    option3: "Villa",
+    image: "/assets/images/c23.jpg",
+    price: "...",
+  },
+];
 
 const listItems = [
   {
@@ -83,6 +170,24 @@ const AboutUs = () => {
         />
       </div>
       <OurAchievements />
+      <div className="w-[80%]">
+        <FeaturedPropertiesHeading
+          title="OUR TEAM"
+          description="."
+          showBtn={false}
+        />
+      </div>
+      <Cards data={data} />
+
+      <div className="w-[80%]">
+        <FeaturedPropertiesHeading
+          title="OUR WORKS"
+          description="."
+          showBtn={false}
+        />
+      </div>
+      <Cards data={ourWork} />
+
       <div className="w-[80%] pt-10">
         <FeaturedPropertiesHeading
           title="Navigating the Prime homes Experience"

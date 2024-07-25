@@ -136,6 +136,7 @@ const investment = [
       "Every investor is unique, and so are their goals. We develop Customized Investment Strategies tailored to your specific needs",
     image: "/assets/images/i3.png",
   },
+
   {
     id: 4,
     title: "Diversification Mastery",
@@ -182,21 +183,6 @@ const contentManagement = [
 
 const rental = [
   {
-    id: 1,
-    image: "/assets/images/r1.jpg",
-    title: "Fully furnished 2-bed home at Tanji",
-    description: "All rooms Air-conditioned",
-    price: "Price: £32 per night",
-  },
-  {
-    id: 2,
-    image: "/assets/images/r2.jpg",
-    title: "Prime Residence Apartment,kololi Sands",
-    description:
-      "Luxury and modern apartment, one bedroom with large terrace or balcony. With unparalleled views and garden access. Modern-day bathroom and a high-end kitchen, Wi-Fi smart TV and room is fully air conditioning",
-    price: "Price: £120 per night",
-  },
-  {
     id: 3,
     image: "/assets/images/r3.jpg",
     title: "Dalaba Luxury Apartments",
@@ -204,49 +190,6 @@ const rental = [
       "3 bathrooms Fully furnished Free wifi All rooms Air-conditioned 24-hour man security with cctv surveillance, 24-hour water and electricity backup",
     price: "Price: £49.99 per night",
   },
-  {
-    i: 4,
-    image: "/assets/images/r6.jpg",
-    title: "Prime Residence Apartment,kololi Sands",
-    description:
-      "Luxury and modern apartment, one bedroom with large terrace or balcony. With unparalleled views and garden access. Modern-day bathroom and a high-end kitchen, Wi-Fi smart TV and room is fully air conditioning",
-    price: "Price: £120 per night",
-  },
-  // {
-  //   image: "/assets/images/r5.jpg",
-  //   title: "Fully furnished 2-bed home at Tanji",
-  //   description: "All rooms Air-conditioned",
-  //   price: "Price: £32 per night",
-  // },
-  // {
-  //   title: "Fully furnished 2-bed home at Tanji",
-  //   description: "All rooms Air-conditioned",
-  //   price: "Price: £32 per night",
-  // },
-  // {
-  //   image: "/assets/images/r7.jpg",
-  //   title: "Fully furnished 2-bed home at Tanji",
-  //   description: "All rooms Air-conditioned",
-  //   price: "Price: £32 per night",
-  // },
-  // {
-  //   image: "/assets/images/r8.jpg",
-  //   title: "Fully furnished 2-bed home at Tanji",
-  //   description: "All rooms Air-conditioned",
-  //   price: "Price: £32 per night",
-  // },
-  // {
-  //   image: "/assets/images/r9.jpg",
-  //   title: "Fully furnished 2-bed home at Tanji",
-  //   description: "All rooms Air-conditioned",
-  //   price: "Price: £32 per night",
-  // },
-  // {
-  //   image: "/assets/images/r10.jpg",
-  //   title: "Fully furnished 2-bed home at Tanji",
-  //   description: "All rooms Air-conditioned",
-  //   price: "Price: £32 per night",
-  // },
 ];
 
 const Services = () => {

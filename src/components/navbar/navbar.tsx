@@ -124,10 +124,10 @@ export const NavbarComp = () => {
 
   return (
     <div className={` ${isScrolled ? "bg-transparent" : ""}`}>
-      <div
+      {/* <div
         id="google_translate_element"
         className={`md:h-14 h-10 border bg-[#162B6F] border-[#162B6F] shadow-md  overflow-hidden fixed top-10 right-0 md:right-10 lg:right-10 z-[100] min-w-32 md:min-w-40 md:w-40 w-32  flex justify-center mx-2 lg:mx-4`}
-      ></div>
+      ></div> */}
       {isOpen ? (
         <div
           className={`${
@@ -156,7 +156,10 @@ export const NavbarComp = () => {
           isScrolled ? "-translate-y-[200%]" : "translate-y-0"
         } flex justify-between -mb-40 items-center transition-transform duration-300 pb-5 px-2  xl:px-20 -ml-4"`}
       >
-        <div className="relative xl:bg-cover bg-contain h-20  md:h-24 w-[30rem] sm:w-[34rem] md:w-[24rem] ml-2 md:ml-1  xl:w-[28rem] xl:h-[8rem]">
+        <Link
+          href="/"
+          className="relative xl:bg-cover bg-contain h-20  md:h-24 w-[30rem] sm:w-[34rem] md:w-[24rem] ml-2 md:ml-1  xl:w-[28rem] xl:h-[8rem]"
+        >
           <Image
             fill
             alt={"logo"}
@@ -164,7 +167,7 @@ export const NavbarComp = () => {
             className="absolute"
             src="/assets/images/logo.jpeg"
           />
-        </div>
+        </Link>
         <nav className="">
           <ul className="hidden xl:flex gap-4 text-white self-start px-2">
             <li>

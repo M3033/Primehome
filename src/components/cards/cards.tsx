@@ -3,6 +3,133 @@ import React, { useState } from "react";
 import { Button } from "../button/button";
 import Image from "next/image";
 import Link from "next/link";
+import { Slide } from "react-slideshow-image";
+import "react-slideshow-image/dist/styles.css";
+
+const spanStyle = {
+  padding: "20px",
+  background: "#efefef",
+  color: "#000000",
+};
+
+const divStyle = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundSize: "cover",
+  height: "240px",
+};
+
+const kololiSandImage = [
+  {
+    url: "/assets/images/sand.png",
+  },
+  {
+    url: "/assets/images/sand-1.png",
+  },
+  {
+    url: "/assets/images/sand-2.png",
+  },
+  {
+    url: "/assets/images/sand-3.png",
+  },
+  {
+    url: "/assets/images/sand-4.png",
+  },
+  {
+    url: "/assets/images/sand-5.png",
+  },
+  {
+    url: "/assets/images/sand-6.png",
+  },
+];
+
+const RelaxWaterFrontImage = [
+  {
+    url: "/assets/images/water-front.png",
+  },
+  {
+    url: "/assets/images/r1.png",
+  },
+  {
+    url: "/assets/images/r2.png",
+  },
+  {
+    url: "/assets/images/r3.png",
+  },
+  {
+    url: "/assets/images/r4.png",
+  },
+  {
+    url: "/assets/images/r5.png",
+  },
+  {
+    url: "/assets/images/r6.png",
+  },
+  {
+    url: "/assets/images/r7.png",
+  },
+  {
+    url: "/assets/images/r8.png",
+  },
+  {
+    url: "/assets/images/r9.png",
+  },
+];
+
+const TanjiImage = [
+  {
+    url: "/assets/images/t1.png",
+  },
+  {
+    url: "/assets/images/t2.png",
+  },
+  {
+    url: "/assets/images/t3.png",
+  },
+  {
+    url: "/assets/images/t4.png",
+  },
+  {
+    url: "/assets/images/t5.png",
+  },
+  {
+    url: "/assets/images/t6.png",
+  },
+  {
+    url: "/assets/images/t7.png",
+  },
+  {
+    url: "/assets/images/t8.png",
+  },
+  {
+    url: "/assets/images/t9.png",
+  },
+  {
+    url: "/assets/images/t10.png",
+  },
+];
+
+const slideImages = [
+  {
+    url: "/assets/images/h9.png",
+  },
+  {
+    url: "/assets/images/h11.png",
+  },
+  {
+    url: "/assets/images/h12.png",
+  },
+  {
+    url: "/assets/images/h10.png",
+  },
+  {
+    url: "/assets/images/h8.png",
+  },
+  {
+    url: "/assets/images/h7.png",
+  },
+];
 
 interface IData {
   data: {
@@ -19,6 +146,11 @@ interface IData {
   btnTitle?: string;
   btnClassName?: string;
   address?: boolean;
+  slide?: boolean;
+  kololiSand?: boolean;
+  noSlideButton?: boolean;
+  relaxWater?: boolean;
+  tanji?: boolean;
 }
 
 export const Cards: React.FC<IData> = ({
@@ -26,16 +158,24 @@ export const Cards: React.FC<IData> = ({
   btnTitle = "View All Properties",
   btnClassName = "bg-white !text-black border border-black ",
   address,
+  slide = false,
+  kololiSand = false,
+  noSlideButton = true,
+  relaxWater = false,
+  tanji = false,
 }) => {
   const [descriptionLength, setDescriptionLength] = useState<number>(100);
+  const [name, setName] = useState(
+    slide ? slideImages : kololiSand ? kololiSandImage : []
+  );
   const whatsappNumber = "+2202252662";
 
   return (
     <div className="mx-4 xl:mx-20">
       <div
         className={`grid md:grid-cols-1 lg:grid-cols-2 ${
-          address ? "xl:grid-cols-2" : "xl:grid-cols-3 border-b"
-        } border-black  pb-10  gap-5 mb-5`}
+          address ? "xl:grid-cols-2" : "xl:grid-cols-3 "
+        }   pb-10  gap-5 mb-5 ${noSlideButton ? "" : "border-b border-black"}`}
       >
         {data?.map(
           ({
@@ -51,11 +191,11 @@ export const Cards: React.FC<IData> = ({
           }) => (
             <div
               key={id}
-              className="border block hover:scale-105 cursor-pointer duration-500 ease-out hover:shadow-lg hover:border-gray-200 border-black rounded-md p-5"
+              className={`border block hover:scale-105 cursor-pointer duration-500 ease-out hover:shadow-lg hover:border-gray-200 border-black rounded-md p-5`}
             >
               <div className="text-sm mt-5 mb-3">{headquarter}</div>
               <div>
-                {!address ? (
+                {!address && !slide && !kololiSand && !relaxWater && !tanji ? (
                   <div>
                     <div className="relative h-60 mb-5 w-full">
                       <Image
@@ -67,6 +207,66 @@ export const Cards: React.FC<IData> = ({
                     </div>
                   </div>
                 ) : null}
+                {slide ? (
+                  <Slide>
+                    {slideImages.map((slideImage, index) => (
+                      <div className="" key={index}>
+                        <div
+                          style={{
+                            ...divStyle,
+                            backgroundImage: `url(${slideImage.url})`,
+                          }}
+                        ></div>
+                      </div>
+                    ))}
+                  </Slide>
+                ) : null}
+                {kololiSand && !relaxWater ? (
+                  <Slide>
+                    {kololiSandImage.map((slideImage, index) => (
+                      <div className="" key={index}>
+                        <div
+                          style={{
+                            ...divStyle,
+                            backgroundImage: `url(${slideImage.url})`,
+                          }}
+                        ></div>
+                      </div>
+                    ))}
+                  </Slide>
+                ) : null}
+                <div>
+                  {relaxWater && !kololiSand ? (
+                    <Slide>
+                      {RelaxWaterFrontImage.map((slideImage, index) => (
+                        <div className="" key={index}>
+                          <div
+                            style={{
+                              ...divStyle,
+                              backgroundImage: `url(${slideImage.url})`,
+                            }}
+                          ></div>
+                        </div>
+                      ))}
+                    </Slide>
+                  ) : null}
+                </div>
+                <div>
+                  {!relaxWater && !kololiSand && tanji ? (
+                    <Slide>
+                      {TanjiImage.map((slideImage, index) => (
+                        <div className="" key={index}>
+                          <div
+                            style={{
+                              ...divStyle,
+                              backgroundImage: `url(${slideImage.url})`,
+                            }}
+                          ></div>
+                        </div>
+                      ))}
+                    </Slide>
+                  ) : null}
+                </div>
                 <h5 className="font-medium">{title}</h5>
                 <p className="py-2 text-[13px] font-medium text-gray-500">
                   {description.substring(0, descriptionLength)}
@@ -137,6 +337,7 @@ export const Cards: React.FC<IData> = ({
                   </p>
                 </div>
               </div>
+
               <div className="flex justify-between items-end flex-wrap gap-4">
                 {!address ? (
                   <div>
@@ -161,7 +362,7 @@ export const Cards: React.FC<IData> = ({
           )
         )}
       </div>
-      {!address ? (
+      {!address && !noSlideButton ? (
         <div className="md:flex hidden  justify-between">
           <div className="flex items-center py-4">
             <p>01</p>&nbsp;of&nbsp;<p>60</p>

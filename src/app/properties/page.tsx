@@ -36,28 +36,6 @@ const listItems = [
 
 const data = [
   {
-    id: 1,
-    title: "Tanji at the Taf Estate",
-    description:
-      "Fully furnished 2-bed home at Tanji,  2 bathroom All rooms Air-conditioned Kitchen Back yard for family functions or grills",
-    option1: "2 bathroom",
-    option2: "Air-conditioned",
-    option3: "Kitchen",
-    image: "/assets/images/r1.jpeg",
-    price: "£32 per night",
-  },
-  {
-    id: 2,
-    title: "Bijilo WaterFront Apartments 💧",
-    description:
-      "3 Bedroom Beach Side Apartment for Rent Fully furnished  Free wifi Fully AC Beach Side Laundry Machine available  Free Cleaning service  Large Balcony  Free swimming 🏊‍♂️ pool accessElectricity supply 24hrs. Come and enjoy your holiday with us where the ocean meets the sky ✨️  ",
-    option1: "Free wifi",
-    option2: "Free Cleaning service ",
-    option3: "Large Balcony",
-    image: "/assets/images/r2.jpeg",
-    price: " $100 per night",
-  },
-  {
     id: 3,
     title: "Dalaba",
     description:
@@ -68,16 +46,19 @@ const data = [
     image: "/assets/images/r3.jpeg",
     price: "$49.99 per night",
   },
+];
+
+const dalaba = [
   {
-    id: 4,
-    title: "Kololi sands ",
+    id: 3,
+    title: "Dalaba",
     description:
-      "Luxury and modern apartment, one bedroom with large terrace or balcony. With unparalleled views and garden access. Modern-day bathroom and a high-end kitchen, Wi-Fi smart TV and room is fully air conditioning",
-    option1: "1-Bedroom",
-    option2: "garden access",
-    option3: "High-end kitchen",
-    image: "/assets/images/r4.jpeg",
-    price: " £120 per night",
+      "Prime Residence Apartment,Dalaba  Luxury Apartments 3 bedrooms3 bathrooms Fully furnished Free wifi All rooms Air-conditioned 24-hour man security with cctv surveillance 24-hour water and electricity backup",
+    option1: "3-Bedrooms",
+    option2: "3-Bathrooms",
+    option3: "Free wifi",
+    image: "/assets/images/r3.jpeg",
+    price: "$49.99 per night",
   },
 ];
 
@@ -109,96 +90,45 @@ const land = [
   },
 ];
 
-const listOfProperties = [
+const kololiSand = [
   {
     id: 1,
-    title: "Seaside Serenity Villa",
+    title: "Kololi sands ",
     description:
-      "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... ",
-    option1: "4-Bedroom",
-    option2: "3-Bedroom",
-    option3: "Villa",
-    image: "/assets/images/h4.png",
+      "Luxury and modern apartment, one bedroom with large terrace or balcony. With unparalleled views and garden access. Modern-day bathroom and a high-end kitchen, Wi-Fi smart TV and room is fully air conditioning",
+    option1: "1-Bedroom",
+    option2: "garden access",
+    option3: "High-end kitchen",
+    image: "/assets/images/r4.jpeg",
+    price: " £120 per night",
   },
+];
+
+const waterFont = [
   {
-    id: 2,
-    title: "Metropolitan Haven",
+    id: 1,
+    title: "BIJILO RELAX WATER FRONT",
     description:
-      "A chic and fully-furnished 2-bedroom apartment with panoramic city views... ",
-    option1: "2-Bedroom",
-    option2: "2-Bedroom",
-    option3: "Villa",
-    image: "/assets/images/h5.png",
+      "Luxury and modern apartment, one bedroom with large terrace or balcony. With unparalleled views and garden access. Modern-day bathroom and a high-end kitchen, Wi-Fi smart TV and room is fully air conditioning",
+    option1: "1-Bedroom",
+    option2: "garden access",
+    option3: "High-end kitchen",
+    image: "/assets/images/r4.jpeg",
+    price: " £120 per night",
   },
+];
+
+const tanjiFont = [
   {
-    id: 3,
-    title: "Rustic Retreat Cottage",
+    id: 1,
+    title: "Tanji at the Taf Estate",
     description:
-      "An elegant 3-bedroom, 2.5-bathroom townhouse in a gated community... ",
-    option1: "3-Bedroom",
-    option2: "3-Bedroom",
-    option3: "Villa",
-    image: "/assets/images/h6.png",
-  },
-  {
-    id: 4,
-    title: "Seaside Serenity Villa",
-    description:
-      "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... ",
-    option1: "4-Bedroom",
-    option2: "3-Bedroom",
-    option3: "Villa",
-    image: "/assets/images/h7.png",
-  },
-  {
-    id: 5,
-    title: "Metropolitan Haven",
-    description:
-      "A chic and fully-furnished 2-bedroom apartment with panoramic city views... ",
-    option1: "2-Bedroom",
-    option2: "2-Bedroom",
-    option3: "Villa",
-    image: "/assets/images/h8.png",
-  },
-  {
-    id: 6,
-    title: "Rustic Retreat Cottage",
-    description:
-      "An elegant 3-bedroom, 2.5-bathroom townhouse in a gated community... ",
-    option1: "3-Bedroom",
-    option2: "3-Bedroom",
-    option3: "Villa",
-    image: "/assets/images/h9.png",
-  },
-  {
-    id: 7,
-    title: "Seaside Serenity Villa",
-    description:
-      "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... ",
-    option1: "4-Bedroom",
-    option2: "3-Bedroom",
-    option3: "Villa",
-    image: "/assets/images/h10.png",
-  },
-  {
-    id: 8,
-    title: "Metropolitan Haven",
-    description:
-      "A chic and fully-furnished 2-bedroom apartment with panoramic city views... ",
-    option1: "2-Bedroom",
-    option2: "2-Bedroom",
-    option3: "Villa",
-    image: "/assets/images/h11.png",
-  },
-  {
-    id: 9,
-    title: "Rustic Retreat Cottage",
-    description:
-      "An elegant 3-bedroom, 2.5-bathroom townhouse in a gated community... ",
-    option1: "3-Bedroom",
-    option2: "3-Bedroom",
-    option3: "Villa",
-    image: "/assets/images/h12.png",
+      "Fully furnished 2-bed home at Tanji,  2 bathroom All rooms Air-conditioned Kitchen Back yard for family functions or grills",
+    option1: "2 bathroom",
+    option2: "Air-conditioned",
+    option3: "Kitchen",
+    image: "/assets/images/r1.jpeg",
+    price: "£32 per night",
   },
 ];
 
@@ -292,7 +222,7 @@ const Properties = () => {
                       onChange={(event) => setOption(event?.target.value)}
                       className="border border-black rounded"
                     >
-                      <option value="rental">Rental</option>
+                      <option value="rentals">Rental</option>
                       <option value="sale">Sale</option>
                       <option value="land">Land</option>
                     </select>
@@ -347,9 +277,35 @@ const Properties = () => {
         />
       </div>
       <Cards
+        noSlideButton={true}
+        slide={option === "sale" || text === "sale"}
         data={option === "land" ? land : option === "sale" ? sale : data}
       />
-      <Cards data={listOfProperties} />
+      {option === "sale" || text === "sale" ? (
+        <Cards noSlideButton={true} data={dalaba} />
+      ) : null}
+      {option === "rentals" ? (
+        <Cards slide={false} kololiSand={true} data={kololiSand} />
+      ) : null}
+      {option === "rentals" ? (
+        <Cards
+          slide={false}
+          kololiSand={false}
+          relaxWater={true}
+          data={waterFont}
+        />
+      ) : null}
+      <div>
+        {option === "rentals" ? (
+          <Cards
+            slide={false}
+            kololiSand={false}
+            relaxWater={false}
+            tanji={true}
+            data={tanjiFont}
+          />
+        ) : null}
+      </div>
 
       <EstateJourney />
     </>

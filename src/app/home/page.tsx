@@ -155,7 +155,7 @@ const HomeScreen = () => {
       />
       <TestimonialsComp />
       <FeaturedPropertiesHeading
-        title="FREAQEUNTLY ASKED QUESTIONS"
+        title="FREQUENTLY ASKED QUESTIONS"
         description=""
         titleBtn="View All Testimonials"
       />

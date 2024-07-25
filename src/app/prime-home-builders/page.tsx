@@ -133,16 +133,7 @@ const data = [
     image: "/assets/images/c9.jpg",
     price: "...",
   },
-  {
-    id: 11,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c10.jpg",
-    price: "...",
-  },
+
   {
     id: 12,
     title: "Under construction at Old Yundum",
@@ -181,16 +172,6 @@ const data = [
     option2: " By Prime Home Builders ",
     option3: "Villa",
     image: "/assets/images/c14.jpg",
-    price: "...",
-  },
-  {
-    id: 16,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c15.jpg",
     price: "...",
   },
   {
@@ -234,16 +215,6 @@ const data = [
     price: "...",
   },
   {
-    id: 21,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c20.jpg",
-    price: "...",
-  },
-  {
     id: 22,
     title: "Under construction at Old Yundum",
     description: "... ",
@@ -261,16 +232,6 @@ const data = [
     option2: " By Prime Home Builders ",
     option3: "Villa",
     image: "/assets/images/c22.jpg",
-    price: "...",
-  },
-  {
-    id: 24,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c23.jpg",
     price: "...",
   },
 ];
