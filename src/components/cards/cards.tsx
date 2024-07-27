@@ -110,6 +110,29 @@ const TanjiImage = [
   },
 ];
 
+const OurWork1 = [
+  {
+    url: "/assets/images/c13.jpg",
+  },
+  {
+    url: "/assets/images/c14.jpg",
+  },
+  {
+    url: "/assets/images/c16.jpg",
+  },
+];
+const OurWork2 = [
+  {
+    url: "/assets/images/c18.jpg",
+  },
+  {
+    url: "/assets/images/c19.jpg",
+  },
+  {
+    url: "/assets/images/c21.jpg",
+  },
+];
+
 const slideImages = [
   {
     url: "/assets/images/h9.png",
@@ -128,6 +151,37 @@ const slideImages = [
   },
   {
     url: "/assets/images/h7.png",
+  },
+];
+
+const primeHomeBuilders = [
+  {
+    url: "/assets/images/c2.jpg",
+  },
+  {
+    url: "/assets/images/c3.jpg",
+  },
+  {
+    url: "/assets/images/c5.jpg",
+  },
+  {
+    url: "/assets/images/c9.jpg",
+  },
+  {
+    url: "/assets/images/c11.jpg",
+  },
+];
+
+const primeHomeBuilders2 = [
+  {
+    url: "/assets/images/c7.jpg",
+  },
+  {
+    url: "/assets/images/c8.jpg",
+  },
+
+  {
+    url: "/assets/images/c12.jpg",
   },
 ];
 
@@ -151,6 +205,10 @@ interface IData {
   noSlideButton?: boolean;
   relaxWater?: boolean;
   tanji?: boolean;
+  about?: boolean;
+  ourWork2?: boolean;
+  primeHomes?: boolean;
+  primeHomes2?: boolean;
 }
 
 export const Cards: React.FC<IData> = ({
@@ -163,6 +221,10 @@ export const Cards: React.FC<IData> = ({
   noSlideButton = true,
   relaxWater = false,
   tanji = false,
+  about = false,
+  ourWork2 = false,
+  primeHomes = false,
+  primeHomes2 = false,
 }) => {
   const [descriptionLength, setDescriptionLength] = useState<number>(100);
   const [name, setName] = useState(
@@ -191,15 +253,30 @@ export const Cards: React.FC<IData> = ({
           }) => (
             <div
               key={id}
-              className={`border block hover:scale-105 ${
-                slide || kololiSand || relaxWater || tanji
-                  ? "max-w-[21rem] md:max-w-full"
+              className={`border block overflow-hidden hover:scale-105 ${
+                slide ||
+                kololiSand ||
+                relaxWater ||
+                tanji ||
+                about ||
+                ourWork2 ||
+                primeHomes ||
+                primeHomes2
+                  ? "max-w-[23rem] sm:max-w-[40rem] md:max-w-full"
                   : ""
               }  cursor-pointer duration-500 ease-out hover:shadow-lg hover:border-gray-200 border-black rounded-md p-5`}
             >
               <div className="text-sm mt-5 mb-3">{headquarter}</div>
               <div>
-                {!address && !slide && !kololiSand && !relaxWater && !tanji ? (
+                {!address &&
+                !slide &&
+                !kololiSand &&
+                !relaxWater &&
+                !tanji &&
+                !ourWork2 &&
+                !primeHomes &&
+                !primeHomes2 &&
+                !about ? (
                   <div>
                     <div className="relative h-60 mb-5 w-full">
                       <Image
@@ -225,7 +302,7 @@ export const Cards: React.FC<IData> = ({
                     ))}
                   </Slide>
                 ) : null}
-                {kololiSand && !relaxWater ? (
+                {kololiSand && !relaxWater && !about && !ourWork2 ? (
                   <Slide>
                     {kololiSandImage.map((slideImage, index) => (
                       <div className="" key={index}>
@@ -239,6 +316,67 @@ export const Cards: React.FC<IData> = ({
                     ))}
                   </Slide>
                 ) : null}
+                {about && !ourWork2 ? (
+                  <Slide>
+                    {OurWork1.map((slideImage, index) => (
+                      <div className="h-60" key={index}>
+                        <div
+                          className="h-60"
+                          style={{
+                            ...divStyle,
+                            backgroundImage: `url(${slideImage.url})`,
+                          }}
+                        ></div>
+                      </div>
+                    ))}
+                  </Slide>
+                ) : null}
+                {!about && !ourWork2 && primeHomes ? (
+                  <Slide>
+                    {primeHomeBuilders.map((slideImage, index) => (
+                      <div className="h-60" key={index}>
+                        <div
+                          className="h-60"
+                          style={{
+                            ...divStyle,
+                            backgroundImage: `url(${slideImage.url})`,
+                          }}
+                        ></div>
+                      </div>
+                    ))}
+                  </Slide>
+                ) : null}
+                {!about && !ourWork2 && primeHomes2 && !primeHomes ? (
+                  <Slide>
+                    {primeHomeBuilders2.map((slideImage, index) => (
+                      <div className="h-60" key={index}>
+                        <div
+                          className="h-60"
+                          style={{
+                            ...divStyle,
+                            backgroundImage: `url(${slideImage.url})`,
+                          }}
+                        ></div>
+                      </div>
+                    ))}
+                  </Slide>
+                ) : null}
+                <div className="">
+                  {ourWork2 && !about ? (
+                    <Slide>
+                      {OurWork2.map((slideImage, index) => (
+                        <div className="h-60" key={index}>
+                          <div
+                            style={{
+                              ...divStyle,
+                              backgroundImage: `url(${slideImage.url})`,
+                            }}
+                          ></div>
+                        </div>
+                      ))}
+                    </Slide>
+                  ) : null}
+                </div>
                 <div>
                   {relaxWater && !kololiSand ? (
                     <Slide>

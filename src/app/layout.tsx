@@ -44,7 +44,7 @@ export default function RootLayout({
         <link rel="icon" href="/assets/images/title-logo.jpeg" />;
       </Head>
       <html lang="en">
-        <body className={inter.className}>
+        <body className={`overflow-x-hidden ${inter.className}`}>
           {children}
           <Footer />
           <div className="fixed bottom-5 rounded-full left-5">

@@ -32,7 +32,7 @@ const listItems = [
   },
 ];
 
-const data = [
+const ourWork = [
   {
     id: 1,
     title: "Under construction at Old Yundum",
@@ -43,26 +43,9 @@ const data = [
     image: "/assets/images/c1.jpg",
     price: "...",
   },
-  {
-    id: 2,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c2.jpg",
-    price: "...",
-  },
-  {
-    id: 3,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c3.jpg",
-    price: "...",
-  },
+];
+
+const data = [
   {
     id: 4,
     title: "Dalaba Estate",
@@ -71,16 +54,6 @@ const data = [
     option2: " By Prime Home Builders ",
     option3: "Villa",
     image: "/assets/images/r3.jpeg",
-    price: "...",
-  },
-  {
-    id: 5,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c5.jpg",
     price: "...",
   },
   {
@@ -101,137 +74,6 @@ const data = [
     option2: " By Prime Home Builders ",
     option3: "Villa",
     image: "/assets/images/c6.jpg",
-    price: "...",
-  },
-  {
-    id: 8,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c7.jpg",
-    price: "...",
-  },
-  {
-    id: 9,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c8.jpg",
-    price: "...",
-  },
-  {
-    id: 10,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c9.jpg",
-    price: "...",
-  },
-
-  {
-    id: 12,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c11.jpg",
-    price: "...",
-  },
-  {
-    id: 13,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c12.jpg",
-    price: "...",
-  },
-  {
-    id: 14,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c13.jpg",
-    price: "...",
-  },
-  {
-    id: 15,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c14.jpg",
-    price: "...",
-  },
-  {
-    id: 17,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c16.jpg",
-    price: "...",
-  },
-  {
-    id: 18,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c17.jpg",
-    price: "...",
-  },
-  {
-    id: 19,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c18.jpg",
-    price: "...",
-  },
-  {
-    id: 20,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c19.jpg",
-    price: "...",
-  },
-  {
-    id: 22,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c21.jpg",
-    price: "...",
-  },
-  {
-    id: 23,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c22.jpg",
     price: "...",
   },
 ];
@@ -314,7 +156,58 @@ const Properties = () => {
           showBtn={false}
         />
       </div>
-      <Cards data={data} />
+      <Cards
+        slide={false}
+        kololiSand={false}
+        about={false}
+        ourWork2={false}
+        primeHomes2={false}
+        primeHomes={false}
+        relaxWater={false}
+        data={data}
+      />
+      <div className="lg:relative w-full">
+        <div className="lg:absolute -top-0  z-40 lg:w-full left-[25rem] xl:left-[25rem] 2xl:left-[36.5rem] lg:left-[30rem]">
+          <Cards
+            about={true}
+            slide={false}
+            kololiSand={false}
+            relaxWater={false}
+            data={ourWork}
+          />
+        </div>
+
+        <div className="-top-0  z-40 lg:w-full left-[25rem] xl:left-[50rem] lg:left-[38rem]">
+          <Cards
+            slide={false}
+            kololiSand={false}
+            relaxWater={false}
+            ourWork2={true}
+            data={ourWork}
+          />
+        </div>
+        <div className="absolute -top-0  z-40 lg:w-full  2xl:left-[73.5rem] left-[25rem] xl:left-[50rem] lg:left-[38rem]">
+          <Cards
+            slide={false}
+            kololiSand={false}
+            about={false}
+            relaxWater={false}
+            ourWork2={false}
+            data={ourWork}
+            primeHomes={true}
+          />
+        </div>
+        <Cards
+          slide={false}
+          kololiSand={false}
+          about={false}
+          relaxWater={false}
+          ourWork2={false}
+          data={ourWork}
+          primeHomes={false}
+          primeHomes2={true}
+        />
+      </div>
     </>
   );
 };

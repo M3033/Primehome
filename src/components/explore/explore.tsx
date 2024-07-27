@@ -10,19 +10,19 @@ const listItems = [
     imagePath: "/assets/images/e1.png",
   },
   {
-    id: 2,
-    title: "Farming project",
-    imagePath: "/assets/images/e2.png",
-  },
-  {
     id: 4,
     title: "Real Estate Development",
     imagePath: "/assets/images/e4.png",
   },
   {
-    id: 4,
-    title: "Prime Home Builders",
-    imagePath: "/assets/images/e4.png",
+    id: 5,
+    title: "Construction",
+    imagePath: "/assets/images/e2.png",
+  },
+  {
+    id: 6,
+    title: "Construction Management",
+    imagePath: "/assets/images/e3.png",
   },
 ];
 
@@ -32,14 +32,14 @@ export const ExploreComp = () => {
     <div className="border-gray-100  border-y-[10px]">
       <div
         className={`grid grid-cols-2 border md:border-none  ${
-          current === "/" ? "lg:grid-cols-3" : "lg:grid-cols-4 "
+          current === "/" ? "lg:grid-cols-4" : "lg:grid-cols-4 "
         }  border-black rounded-md p-2 md:grid-cols-3  items-center justify-between mx-4 xl:mx-20 my-6 gap-5`}
       >
         {listItems.map(({ id, title, imagePath }) => (
           <div
             key={id}
             className={`border hover:scale-105 duration-500 ease-linear cursor-pointer flex-1 border-black py-3 h-[9rem] flex flex-col items-center justify-center relative rounded-md  ${
-              current === "/" ? "last:hidden" : ""
+              current === "/properties" ? "last:hidden" : ""
             } `}
           >
             <Image

@@ -128,7 +128,7 @@ const HomeScreen = () => {
           <div className="flex-1 ">
             <Button
               hrefLink="/properties"
-              title="Browse Properties, Construction and Agriculture"
+              title="Browse Properties and Construction"
               className="h-[3.4rem] w-full"
             />
           </div>

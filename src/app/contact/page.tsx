@@ -81,7 +81,7 @@ const ContactScreen = () => {
         </div>
         <div className="absolute top-44 xl:top-44 sm:top-10 md:top-40 xl:left-20 px-4 md:0 lg:right-60 xl:w-1/2">
           <h1 className="text-white font-bold text-xl sm:text-3xl sm:leading-[52px] font-sans">
-            Discover Your Dream Property, Construction and Agriculture with
+            Discover Your Dream Property, Construction  with
             Prime Homes
           </h1>
           <p className="text-white py-4 font-medium">

@@ -124,10 +124,10 @@ export const NavbarComp = () => {
 
   return (
     <div className={` ${isScrolled ? "bg-transparent" : ""}`}>
-      {/* <div
+      <div
         id="google_translate_element"
         className={`md:h-14 h-10 border bg-[#162B6F] border-[#162B6F] shadow-md  overflow-hidden fixed top-10 right-0 md:right-10 lg:right-10 z-[100] min-w-32 md:min-w-40 md:w-40 w-32  flex justify-center mx-2 lg:mx-4`}
-      ></div> */}
+      ></div>
       {isOpen ? (
         <div
           className={`${

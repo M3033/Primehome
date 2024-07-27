@@ -198,8 +198,8 @@ const Properties = () => {
               </div>
             </div>
             <div className="grid-cols-2 min-w-full  grid sm:flex items-center justify-center gap-5">
-              <div className="text-black shadow flex-1  bg-white border h-[5.7rem]  flex  justify-between items-center md:border-black rounded-xl sm:rounded-none px-4 py-10">
-                <div className="hidden md:flex items-center">
+              <div className="text-black lg:shadow flex-1  bg-white border h-[5.7rem]  flex  justify-between items-center md:border-black rounded-xl sm:rounded-none px-4 py-10">
+                {/* <div className="hidden md:flex items-center">
                   <div className="relative h-7 w-7 ">
                     <Image
                       fill
@@ -210,8 +210,8 @@ const Properties = () => {
                     />
                   </div>
                   <h6>&nbsp;Location</h6>
-                </div>
-                <div className="flex items-center min-w-max flex-1 sm:flex-none">
+                </div> */}
+                <div className="flex items-center min-w-max flex-1 md:px-20 sm:flex-none">
                   <div className="relative h-7 w-7 ">
                     <Image
                       fill
@@ -235,7 +235,7 @@ const Properties = () => {
                     </select>
                   </h6>
                 </div>
-                <div className="hidden md:flex items-center">
+                {/* <div className="hidden md:flex items-center">
                   <div className="relative h-7 w-7 ">
                     <Image
                       fill
@@ -246,8 +246,8 @@ const Properties = () => {
                     />
                   </div>
                   <h6>&nbsp;Pricing Range</h6>
-                </div>
-                <div className="hidden md:flex items-center">
+                </div> */}
+                {/* <div className="hidden md:flex items-center">
                   <div className="relative h-7 w-7 ">
                     <Image
                       fill
@@ -258,8 +258,8 @@ const Properties = () => {
                     />
                   </div>
                   <h6>&nbsp;Property Size</h6>
-                </div>
-                <div className="hidden md:flex items-center">
+                </div> */}
+                {/* <div className="hidden md:flex items-center">
                   <div className="relative h-7 w-7 ">
                     <Image
                       fill
@@ -270,7 +270,7 @@ const Properties = () => {
                     />
                   </div>
                   <h6>&nbsp;Build Year</h6>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
@@ -301,12 +301,12 @@ const Properties = () => {
           }
         />
         {option === "sale" || text === "sale" ? (
-          <div className="lg:absolute -top-0 z-40 w-full left-[25rem]">
+          <div className="lg:absolute -top-0 z-40 w-full left-[25rem] xl:left-[50rem]">
             <Cards noSlideButton={true} data={dalaba} />
           </div>
         ) : null}
         {option === "rentals" ? (
-          <div className="lg:absolute -top-0 z-40 w-full left-[25rem]">
+          <div className="lg:absolute -top-0 z-40 w-full left-[25rem] xl:left-[37.5rem]">
             <Cards slide={false} kololiSand={true} data={kololiSand} />
           </div>
         ) : null}
@@ -320,7 +320,7 @@ const Properties = () => {
         ) : null}
         <div>
           {option === "rentals" ? (
-            <div className="lg:absolute -top-0 z-40 w-full left-[50rem]">
+            <div className="lg:absolute -top-0 z-40 w-full left-[50rem] xl:left-[75rem]">
               <Cards
                 slide={false}
                 kololiSand={false}

@@ -28,56 +28,6 @@ const ourWork = [
     image: "/assets/images/c13.jpg",
     price: "...",
   },
-  {
-    id: 15,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c14.jpg",
-    price: "...",
-  },
-  {
-    id: 17,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c16.jpg",
-    price: "...",
-  },
-  {
-    id: 19,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c18.jpg",
-    price: "...",
-  },
-  {
-    id: 20,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c19.jpg",
-    price: "...",
-  },
-  {
-    id: 22,
-    title: "Under construction at Old Yundum",
-    description: "... ",
-    option1: "Construction",
-    option2: " By Prime Home Builders ",
-    option3: "Villa",
-    image: "/assets/images/c21.jpg",
-    price: "...",
-  },
 ];
 
 const data = [
@@ -186,7 +136,24 @@ const AboutUs = () => {
           showBtn={false}
         />
       </div>
-      <Cards data={ourWork} />
+      <div className="lg:relative w-full">
+        <div className="lg:absolute -top-0  z-40 lg:w-full left-[25rem] xl:left-[50rem] lg:left-[38rem]">
+          <Cards
+            about={true}
+            slide={false}
+            kololiSand={false}
+            relaxWater={false}
+            data={ourWork}
+          />
+        </div>
+        <Cards
+          slide={false}
+          kololiSand={false}
+          relaxWater={false}
+          ourWork2={true}
+          data={ourWork}
+        />
+      </div>
 
       <div className="w-[80%] pt-10">
         <FeaturedPropertiesHeading
