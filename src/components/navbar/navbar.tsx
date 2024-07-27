@@ -32,91 +32,81 @@ export const NavbarComp = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const current = usePathname();
 
-  const handleClose = () => {
-    setTimeout(() => {
-      setIsOpen((prev) => !prev);
-    }, 1000);
-  };
+  useEffect(() => {
+    switch (current) {
+      case "/":
+        setPathName("Home");
+        break;
+      case "/about":
+        setPathName("/about");
+        break;
+      case "/properties":
+        setPathName("/properties");
+        break;
+      case "/prime-home-builders":
+        setPathName("/prime-home-builders");
+        break;
+      case "/services":
+        setPathName("/services");
+        break;
+      case "/contact":
+        setPathName("/contact");
+        break;
+      default:
+        setPathName("");
+    }
+  }, [current]);
 
   useEffect(() => {
-    if (current == "/") {
-      setPathName("Home");
-    }
-    if (current == "/about") {
-      setPathName("/about");
-    }
-    if (current == "/properties") {
-      setPathName("/properties");
-    }
-    if (current == "/prime-home-builders") {
-      setPathName("/prime-home-builders");
-    }
-    if (current == "/services") {
-      setPathName("/services");
-    }
-    if (current == "/contact") {
-      setPathName("/contact");
-    }
-  }, [pathName, current]);
-
-  useEffect(() => {
-    // Load Google Translate script dynamically
-    const loadGoogleTranslate = () => {
-      const script = document.createElement("script");
-      script.src =
-        "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-      script.async = true;
-      document.body.appendChild(script);
-
-      // Cleanup function
-      return () => {
-        document.body.removeChild(script);
-      };
-    };
-
-    loadGoogleTranslate();
-  }, []);
-
-  // Google Translate initialization function
-  useEffect(() => {
-    // Load Google Translate script dynamically
-    const loadGoogleTranslate = () => {
-      const script = document.createElement("script");
-      script.src =
-        "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-      script.async = true;
-      document.body.appendChild(script);
-
-      // Cleanup function
-      return () => {
-        document.body.removeChild(script);
-      };
-    };
-
-    loadGoogleTranslate();
-    // Google Translate initialization function
     window.googleTranslateElementInit = () => {
       new window.google.translate.TranslateElement(
         {
           pageLanguage: "en",
-          layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
+          layout:
+            window.google.translate.TranslateElement.InlineLayout.DROP_DOWN,
         },
         "google_translate_element"
       );
+
+      // Hide all options initially
+      setTimeout(() => {
+        const selectElement = document.querySelector(
+          "#goog-gt-widget"
+        ) as HTMLSelectElement;
+        if (selectElement) {
+          // Example language codes; customize as needed
+          const allowedLanguages = ["es", "fr", "de"];
+
+          const options = selectElement.querySelectorAll("option");
+          options.forEach((option) => {
+            if (!allowedLanguages.includes(option.value)) {
+              option.style.display = "none";
+            }
+          });
+        }
+      }, 1000); // Delay to ensure the widget is fully loaded
+    };
+
+    // Load Google Translate script
+    const script = document.createElement("script");
+    script.src =
+      "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    script.async = true;
+    document.body.appendChild(script);
+
+    // Cleanup function to remove script when component unmounts
+    return () => {
+      document.body.removeChild(script);
     };
   }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollTop = window.pageYOffset;
-
-      // Set the state based on scroll position
-      setIsScrolled(scrollTop > 50); // Example threshold, adjust as needed
+      setIsScrolled(window.pageYOffset > 50); // Example threshold, adjust as needed
     };
 
     window.addEventListener("scroll", handleScroll);
 
-    // Clean up the event listener
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
@@ -126,9 +116,9 @@ export const NavbarComp = () => {
     <div className={` ${isScrolled ? "bg-transparent" : ""}`}>
       <div
         id="google_translate_element"
-        className={`md:h-14 h-10 border bg-[#162B6F] border-[#162B6F] shadow-md  overflow-hidden fixed top-10 right-0 md:right-10 lg:right-10 z-[100] min-w-32 md:min-w-40 md:w-40 w-32  flex justify-center mx-2 lg:mx-4`}
+        className={`md:h-14 h-10 border bg-gray-100 shadow-md rounded-sm focus:!border-0 focus:outline-none border-gray-200 md:pr-[5.4rem] pr-[5.2rem] overflow-hidden fixed top-10 right-0 md:right-10 lg:right-10 z-[100] min-w-[7rem] md:min-w-[9rem] md:w-[9rem] w-[9.4rem] flex justify-center mx-2 lg:mx-4`}
       ></div>
-      {isOpen ? (
+      {isOpen && (
         <div
           className={`${
             isScrolled ? "-translate-y-full" : "translate-y-0"
@@ -145,12 +135,12 @@ export const NavbarComp = () => {
             width={22}
             height={22}
             alt={"close"}
-            onClick={handleClose}
+            onClick={() => setIsOpen(false)}
             className="self-center absolute md:right-6 lg:right-20 right-4 cursor-pointer"
             src="/assets/images/close.png"
           />
         </div>
-      ) : null}
+      )}
       <div
         className={` ${
           isScrolled ? "-translate-y-[200%]" : "translate-y-0"
@@ -168,17 +158,15 @@ export const NavbarComp = () => {
             src="/assets/images/logo.jpeg"
           />
         </Link>
-        <nav className="">
+        <nav>
           <ul className="hidden xl:flex gap-4 text-white self-start px-2">
             <li>
               <Link
                 onClick={() => setPathName("/")}
                 className={`${
                   current === "/"
-                    ? "border-white border text-sm py-2.5  px-4 rounded-md"
-                    : current === "/about"
-                    ? "!text-black"
-                    : "text-sm py-2.5  px-4 rounded-md"
+                    ? "border-white border text-sm py-2.5 px-4 rounded-md"
+                    : "text-sm py-2.5 px-4 rounded-md"
                 }`}
                 href={"/"}
               >
@@ -191,8 +179,8 @@ export const NavbarComp = () => {
                 href={"/about"}
                 className={`${
                   current === "/about"
-                    ? "border-black !text-black border text-sm py-2.5  px-4 rounded-md"
-                    : "text-sm py-2.5  px-4 rounded-md"
+                    ? "border-black text-black border text-sm py-2.5 px-4 rounded-md"
+                    : "text-sm py-2.5 px-4 rounded-md"
                 }`}
               >
                 About Us
@@ -200,45 +188,39 @@ export const NavbarComp = () => {
             </li>
             <li>
               <Link
+                onClick={() => setPathName("/properties")}
+                href={"/properties"}
                 className={`${
                   current === "/properties"
-                    ? "border-white border text-sm py-2.5  px-4 rounded-md"
-                    : current === "/about"
-                    ? "!text-black"
-                    : "text-sm py-2.5  px-4 rounded-md"
+                    ? "border-white border text-sm py-2.5 px-4 rounded-md"
+                    : "text-sm py-2.5 px-4 rounded-md"
                 }`}
-                href={"/properties"}
-                onClick={() => setPathName("/properties")}
               >
                 Properties
               </Link>
             </li>
             <li>
               <Link
+                onClick={() => setPathName("/prime-home-builders")}
+                href={"/prime-home-builders"}
                 className={`${
                   current === "/prime-home-builders"
-                    ? "border-white border text-sm py-2.5  px-4 rounded-md"
-                    : current === "/about"
-                    ? "!text-black"
-                    : "text-sm py-2.5  px-4 rounded-md capitalize"
+                    ? "border-white border text-sm py-2.5 px-4 rounded-md"
+                    : "text-sm py-2.5 px-4 rounded-md capitalize"
                 }`}
-                href={"/prime-home-builders"}
-                onClick={() => setPathName("/prime-home-builders")}
               >
                 Prime Home Builders
               </Link>
             </li>
             <li>
               <Link
+                onClick={() => setPathName("/services")}
+                href={"/services"}
                 className={`${
                   current === "/services"
-                    ? "border-white border text-sm py-2.5  px-4 rounded-md"
-                    : current === "/about"
-                    ? "!text-black"
-                    : "text-sm py-2.5  px-4 rounded-md"
+                    ? "border-white border text-sm py-2.5 px-4 rounded-md"
+                    : "text-sm py-2.5 px-4 rounded-md"
                 }`}
-                href={"/services"}
-                onClick={() => setPathName("/services")}
               >
                 Services
               </Link>
@@ -266,7 +248,7 @@ export const NavbarComp = () => {
           </button>
         </div>
       </div>
-      {navOpen ? (
+      {navOpen && (
         <nav
           className={`${
             !navOpen
@@ -277,85 +259,85 @@ export const NavbarComp = () => {
           <ul className="xl:hidden flex flex-col pt-20 gap-10 h-full">
             <li>
               <Link
+                onClick={() => setPathName("/")}
                 className={`${
                   current === "/"
-                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
-                    : "text-sm py-2.5  px-4 rounded-md"
+                    ? "text-sm py-2.5 text-blue-500 px-4 rounded-md"
+                    : "text-sm py-2.5 px-4 rounded-md"
                 }`}
                 href={"/"}
-                onClick={() => setPathName("/")}
               >
                 Home
               </Link>
             </li>
             <li>
               <Link
+                onClick={() => setPathName("/about")}
                 className={`${
                   current === "/about"
-                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
-                    : "text-sm py-2.5  px-4 rounded-md"
+                    ? "text-sm py-2.5 text-blue-500 px-4 rounded-md"
+                    : "text-sm py-2.5 px-4 rounded-md"
                 }`}
                 href={"/about"}
-                onClick={() => setPathName("/about")}
               >
                 About Us
               </Link>
             </li>
             <li>
               <Link
+                onClick={() => setPathName("/properties")}
                 className={`${
                   current === "/properties"
-                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
-                    : "text-sm py-2.5  px-4 rounded-md"
+                    ? "text-sm py-2.5 text-blue-500 px-4 rounded-md"
+                    : "text-sm py-2.5 px-4 rounded-md"
                 }`}
                 href={"/properties"}
-                onClick={() => setPathName("/properties")}
               >
                 Properties
               </Link>
             </li>
             <li>
               <Link
+                onClick={() => setPathName("/prime-home-builders")}
                 className={`${
                   current === "/prime-home-builders"
-                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
-                    : "text-sm py-2.5  px-4 rounded-md"
+                    ? "text-sm py-2.5 text-blue-500 px-4 rounded-md"
+                    : "text-sm py-2.5 px-4 rounded-md"
                 }`}
                 href={"/prime-home-builders"}
-                onClick={() => setPathName("/prime-home-builders")}
               >
                 Prime Home Builders
               </Link>
             </li>
             <li>
               <Link
+                onClick={() => setPathName("/services")}
                 className={`${
                   current === "/services"
-                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
-                    : "text-sm py-2.5  px-4 rounded-md"
+                    ? "text-sm py-2.5 text-blue-500 px-4 rounded-md"
+                    : "text-sm py-2.5 px-4 rounded-md"
                 }`}
                 href={"/services"}
-                onClick={() => setPathName("/services")}
               >
                 Services
               </Link>
             </li>
             <li>
               <Link
+                onClick={() => setPathName("/contact")}
                 className={`${
                   current === "/contact"
-                    ? "text-sm py-2.5 text-blue-500  px-4 rounded-md"
-                    : "text-sm py-2.5  px-4 rounded-md"
+                    ? "text-sm py-2.5 text-blue-500 px-4 rounded-md"
+                    : "text-sm py-2.5 px-4 rounded-md"
                 }`}
                 href={"/contact"}
-                onClick={() => setPathName("/services")}
               >
                 Contact Us
               </Link>
             </li>
           </ul>
         </nav>
-      ) : null}
+      )}
     </div>
   );
 };
