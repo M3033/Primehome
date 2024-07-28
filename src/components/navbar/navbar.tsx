@@ -15,6 +15,8 @@ declare global {
             options: {
               pageLanguage: string;
               layout: any;
+              includedLanguages: string;
+              defaultLanguage: string;
             },
             id: string
           ): void;
