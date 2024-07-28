@@ -61,6 +61,8 @@ export const NavbarComp = () => {
     window.googleTranslateElementInit = () => {
       new window.google.translate.TranslateElement(
         {
+          includedLanguages: "en,fr,ar,nl",
+          defaultLanguage: "en",
           pageLanguage: "en",
           layout:
             window.google.translate.TranslateElement.InlineLayout.DROP_DOWN,
@@ -68,23 +70,54 @@ export const NavbarComp = () => {
         "google_translate_element"
       );
 
-      // Hide all options initially
-      setTimeout(() => {
-        const selectElement = document.querySelector(
-          "#goog-gt-widget"
-        ) as HTMLSelectElement;
+      // Use MutationObserver to detect when the widget is updated
+      const observer = new MutationObserver(() => {
+        const selectElement: any = document.querySelector(
+          "#goog-gt-widget select"
+        );
         if (selectElement) {
-          // Example language codes; customize as needed
-          const allowedLanguages = ["es", "fr", "de"];
+          // Allowed languages
+          const allowedLanguages = ["en", "fr", "ar", "dut"];
 
+          // Set the dropdown to English and disable interaction
+          selectElement.value = "en"; // Default to English
+
+          // Hide all other options
           const options = selectElement.querySelectorAll("option");
-          options.forEach((option) => {
+          options.forEach((option: any) => {
             if (!allowedLanguages.includes(option.value)) {
               option.style.display = "none";
+            } else {
+              // Ensure the allowed options are visible
+              option.style.display = "block";
             }
           });
+
+          // Prevent user from changing the language
+          selectElement.disabled = true;
+
+          // Stop observing once the desired state is achieved
+          observer.disconnect();
         }
-      }, 1000); // Delay to ensure the widget is fully loaded
+      });
+
+      // Observe changes to the #goog-gt-widget element
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+
+      // Delay to ensure the widget is fully loaded
+      setTimeout(() => {
+        const selectElement: any = document.querySelector(
+          "#goog-gt-widget select"
+        );
+        if (selectElement) {
+          // Ensure English is selected by default
+          selectElement.value = "en";
+          selectElement.disabled = true;
+        }
+      }, 1000);
     };
 
     // Load Google Translate script
@@ -116,7 +149,7 @@ export const NavbarComp = () => {
     <div className={` ${isScrolled ? "bg-transparent" : ""}`}>
       <div
         id="google_translate_element"
-        className={`md:h-7 h-7 border bg-gray-100 shadow-md rounded-sm focus:!border-0 focus:outline-none border-gray-200 pr-0 overflow-hidden fixed top-10 right-5 md:right-10 lg:right-10 z-[100] min-w-[7rem] md:min-w-[9rem] md:w-[9rem] w-[9.4rem] flex justify-center mx-2 lg:mx-4`}
+        className={`md:h-7 h-7 border overflow-hidden bg-gray-100 shadow-md rounded-sm focus:!border-0 focus:outline-none border-gray-200   fixed top-10 right-5 md:right-10 lg:right-10 z-[100] min-w-[7rem] md:min-w-[9rem] md:w-[9rem] pl-20 w-[9.4rem] flex justify-center mx-2 lg:mx-4`}
       ></div>
       {isOpen && (
         <div

@@ -283,9 +283,10 @@ const Properties = () => {
           showBtn={false}
         />
       </div>
-      <div className="relative w-full overflow-hidden">
+      <div className="relative w-full overflow-hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
         <Cards
           noSlideButton={true}
+          propertiesGrid
           slide={
             option === "sale" ||
             text === "sale" ||
@@ -301,34 +302,35 @@ const Properties = () => {
           }
         />
         {option === "sale" || text === "sale" ? (
-          <div className="lg:absolute -top-0 z-40 w-full left-[25rem] xl:left-[50rem]">
-            <Cards noSlideButton={true} data={dalaba} />
-          </div>
+          <Cards propertiesGrid noSlideButton={true} data={dalaba} />
         ) : null}
         {option === "rentals" ? (
-          <div className="lg:absolute -top-0 z-40 w-full left-[25rem] xl:left-[37.5rem]">
-            <Cards slide={false} kololiSand={true} data={kololiSand} />
-          </div>
+          <Cards
+            propertiesGrid
+            slide={false}
+            kololiSand={true}
+            data={kololiSand}
+          />
         ) : null}
         {option === "rentals" ? (
           <Cards
             slide={false}
             kololiSand={false}
             relaxWater={true}
+            propertiesGrid
             data={waterFont}
           />
         ) : null}
         <div>
           {option === "rentals" ? (
-            <div className="lg:absolute -top-0 z-40 w-full left-[50rem] xl:left-[75rem]">
-              <Cards
-                slide={false}
-                kololiSand={false}
-                relaxWater={false}
-                tanji={true}
-                data={tanjiFont}
-              />
-            </div>
+            <Cards
+              slide={false}
+              kololiSand={false}
+              relaxWater={false}
+              tanji={true}
+              propertiesGrid
+              data={tanjiFont}
+            />
           ) : null}
         </div>
       </div>

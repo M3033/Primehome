@@ -209,6 +209,7 @@ interface IData {
   ourWork2?: boolean;
   primeHomes?: boolean;
   primeHomes2?: boolean;
+  propertiesGrid?: boolean;
 }
 
 export const Cards: React.FC<IData> = ({
@@ -225,6 +226,7 @@ export const Cards: React.FC<IData> = ({
   ourWork2 = false,
   primeHomes = false,
   primeHomes2 = false,
+  propertiesGrid = false,
 }) => {
   const [descriptionLength, setDescriptionLength] = useState<number>(100);
   const [name, setName] = useState(
@@ -233,11 +235,15 @@ export const Cards: React.FC<IData> = ({
   const whatsappNumber = "+2202252662";
 
   return (
-    <div className="mx-4 relative xl:mx-20">
+    <div className={`mx-4 relative  ${propertiesGrid ? "mx-2" : "xl:mx-20"}`}>
       <div
-        className={`grid md:grid-cols-1 w lg:grid-cols-2 ${
-          address ? "xl:grid-cols-2" : "xl:grid-cols-3"
-        }   pb-10  gap-5 mb-5 ${noSlideButton ? "" : "border-b border-black"}`}
+        className={`grid md:grid-cols-1 min-w-full flex-1  lg:grid-cols-2 ${
+          address
+            ? "xl:grid-cols-2"
+            : propertiesGrid
+            ? "lg:grid-cols-1 xl:grid-cols-1"
+            : "xl:grid-cols-3"
+        }   pb-10   gap-5 mb-5 ${noSlideButton ? "" : "border-b border-black"}`}
       >
         {data?.map(
           ({

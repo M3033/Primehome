@@ -56,6 +56,9 @@ const data = [
     image: "/assets/images/r3.jpeg",
     price: "...",
   },
+];
+
+const data2 = [
   {
     id: 6,
     title: "Under construction at Old Yundum",
@@ -66,6 +69,8 @@ const data = [
     image: "/assets/images/land.jpeg",
     price: "...",
   },
+];
+const data3 = [
   {
     id: 7,
     title: "Under construction at Old Yundum",
@@ -156,47 +161,68 @@ const Properties = () => {
           showBtn={false}
         />
       </div>
-      <Cards
-        slide={false}
-        kololiSand={false}
-        about={false}
-        ourWork2={false}
-        primeHomes2={false}
-        primeHomes={false}
-        relaxWater={false}
-        data={data}
-      />
-      <div className="lg:relative w-full">
-        <div className="lg:absolute -top-0  z-40 lg:w-full left-[25rem] xl:left-[25rem] 2xl:left-[36.5rem] lg:left-[30rem]">
-          <Cards
-            about={true}
-            slide={false}
-            kololiSand={false}
-            relaxWater={false}
-            data={ourWork}
-          />
-        </div>
+      <div className="relative w-full  overflow-hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+        <Cards
+          slide={false}
+          kololiSand={false}
+          about={false}
+          ourWork2={false}
+          primeHomes2={false}
+          propertiesGrid
+          primeHomes={false}
+          relaxWater={false}
+          data={data}
+        />
+        <Cards
+          slide={false}
+          kololiSand={false}
+          about={false}
+          ourWork2={false}
+          primeHomes2={false}
+          propertiesGrid
+          primeHomes={false}
+          relaxWater={false}
+          data={data2}
+        />
+        <Cards
+          slide={false}
+          kololiSand={false}
+          about={false}
+          ourWork2={false}
+          primeHomes2={false}
+          propertiesGrid
+          primeHomes={false}
+          relaxWater={false}
+          data={data3}
+        />
+        <Cards
+          about={true}
+          slide={false}
+          kololiSand={false}
+          relaxWater={false}
+          data={ourWork}
+          propertiesGrid
+        />
 
-        <div className="-top-0  z-40 lg:w-full left-[25rem] xl:left-[50rem] lg:left-[38rem]">
-          <Cards
-            slide={false}
-            kololiSand={false}
-            relaxWater={false}
-            ourWork2={true}
-            data={ourWork}
-          />
-        </div>
-        <div className="absolute -top-0  z-40 lg:w-full  2xl:left-[73.5rem] left-[25rem] xl:left-[50rem] lg:left-[38rem]">
-          <Cards
-            slide={false}
-            kololiSand={false}
-            about={false}
-            relaxWater={false}
-            ourWork2={false}
-            data={ourWork}
-            primeHomes={true}
-          />
-        </div>
+        <Cards
+          slide={false}
+          kololiSand={false}
+          relaxWater={false}
+          ourWork2={true}
+          data={ourWork}
+          propertiesGrid
+        />
+
+        <Cards
+          slide={false}
+          kololiSand={false}
+          about={false}
+          relaxWater={false}
+          ourWork2={false}
+          data={ourWork}
+          primeHomes={true}
+          propertiesGrid
+        />
         <Cards
           slide={false}
           kololiSand={false}
@@ -205,6 +231,7 @@ const Properties = () => {
           ourWork2={false}
           data={ourWork}
           primeHomes={false}
+          propertiesGrid
           primeHomes2={true}
         />
       </div>
