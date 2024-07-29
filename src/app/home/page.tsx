@@ -40,29 +40,30 @@ const data = [
     description:
       "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... ",
     option1: "4-Bedroom",
-    option2: "3-Bedroom",
-    option3: "Villa",
+    option2: "3-Bathroom",
+    option3: "Dining room",
+    option4: "Kitchen",
     image: "/assets/images/p1.png",
   },
   {
     id: 2,
-    title:
-      "Prime Resident Villa - 5 bedroom apartment at Airport Residence Old Yundum",
-    description:
-      "A chic and fully-furnished 2-bedroom apartment with panoramic city views... ",
-    option1: "2-Bedroom",
-    option2: "2-Bedroom",
-    option3: "Villa",
+    title: `${`5 Bedroom Prime Residence Villa.  `} `,
+    description: " Old Yundum, WCR. Gambia ",
+    option1: "4-Bedroom",
+    option2: "3-Bathroom",
+    option3: "Dining room",
+    option4: "Kitchen",
     image: "/assets/images/h2.png",
   },
   {
     id: 3,
-    title: "Prime Home Apartments at Airport Residence Old Yundum",
+    title: "Prime Residence Apartments at Airport Residence Old Yundum",
     description:
-      "The Prime Residence Apartment at the Airport Residence is proposed to be sold for $64,999. Spacious luxurious Unfurnished 2 bedroom apartment,, 2 bathrooms, kitchen, dining and living room. Units are surrounded will balconies. ",
-    option1: "2 bedroom",
-    option2: "2 bathrooms",
-    option3: "kitchen",
+      "The Prime Residence Apartment at the Airport Residence is proposed price to be determined. Spacious luxurious Unfurnished 2 bedroom apartment, 2 bathrooms, kitchen, dining and living room. Units are surrounded will balconies. ",
+    option1: "4-Bedroom",
+    option2: "3-Bathroom",
+    option3: "Dining room",
+    option4: "Kitchen",
     image: "/assets/images/h3.png",
   },
 ];
@@ -109,8 +110,7 @@ const HomeScreen = () => {
       </div>
       <div className="absolute top-44 xl:top-40 sm:top-10 md:top-40 xl:left-20 px-4 md:0 lg:right-60 xl:w-1/2">
         <h1 className="text-white font-bold text-2xl sm:text-4xl sm:leading-[52px] font-sans">
-          Discover Your Dream Property, Construction and Agriculture with Prime
-          Homes
+          Discover Your Dream Property and Construction with Prime Homes
         </h1>
         <p className="text-white py-4 font-medium text-xs sm:text-sm md:text-base">
           Your journey to finding the perfect property begins here. Explore our

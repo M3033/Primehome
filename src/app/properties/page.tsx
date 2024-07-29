@@ -221,19 +221,39 @@ const Properties = () => {
                       src="/assets/images/pb-2.png"
                     />
                   </div>
-                  <h6>
-                    &nbsp;Property Type{" "}
-                    <select
-                      name=""
-                      id=""
-                      onChange={(event) => setOption(event?.target.value)}
-                      className="border border-black rounded"
+                  <h6>&nbsp;Property Type </h6>
+                  <div className="flex items-center mx-5 sm:mx-10 lg:mx-10 xl:mx-20 xl:gap-20 gap-4">
+                    <button
+                      onClick={() => setOption("rentals")}
+                      className={`${
+                        option == "rentals"
+                          ? "text-blue-600 border-b-2 pb-1 border-blue-500"
+                          : ""
+                      }`}
                     >
-                      <option value="rentals">Rental</option>
-                      <option value="sale">Sale</option>
-                      <option value="land">Land</option>
-                    </select>
-                  </h6>
+                      Rental
+                    </button>
+                    <button
+                      onClick={() => setOption("sale")}
+                      className={`${
+                        option == "sale"
+                          ? "text-blue-600 border-b-2 pb-1 border-blue-500"
+                          : ""
+                      }`}
+                    >
+                      Sale
+                    </button>
+                    <button
+                      onClick={() => setOption("land")}
+                      className={`${
+                        option == "land"
+                          ? "text-blue-600 border-b-2 pb-1 border-blue-500"
+                          : ""
+                      }`}
+                    >
+                      Land
+                    </button>
+                  </div>
                 </div>
                 {/* <div className="hidden md:flex items-center">
                   <div className="relative h-7 w-7 ">

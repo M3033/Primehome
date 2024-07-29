@@ -33,7 +33,7 @@ export const Clients = () => {
                   <h2>Prime Home</h2>
                 </div>
                 <Button
-                  hrefLink="/properties"
+                  hrefLink="/prime-home-builders"
                   className="!bg-transparent !transition-all !duration-300 hover:!bg-[#162B6F] border border-md w-full lg:w-auto my-4 hover:!text-white lg:my-0"
                   title="Visit Website"
                 />
@@ -53,7 +53,7 @@ export const Clients = () => {
                     </div>
                     Category
                   </p>
-                  <h2>Farming</h2>
+                  <h2>Construction</h2>
                 </div>
                 <div className="flex items-center justify-between w-1/2">
                   <div className="">

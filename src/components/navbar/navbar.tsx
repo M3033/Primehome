@@ -160,8 +160,8 @@ export const NavbarComp = () => {
           } flex bg-white border-b transition-transform duration-300 text-[14px] border-gray-200 justify-center relative items-center h-16 md:h-14 px-4 sm:px-0 h-20 pr-10  w-full`}
         >
           <p className="text-xs sm:text-sm md:text-base">
-            ✨Discover Your Dream Property, Construction and Agriculture with
-            Prime Homes &nbsp;
+            ✨Discover Your Dream Property and Construction with Prime Homes
+            &nbsp;
             <Link href={"/about"} className="underline">
               Learn More
             </Link>
@@ -201,6 +201,8 @@ export const NavbarComp = () => {
                 className={`${
                   current === "/"
                     ? "border-white border text-sm py-2.5 px-4 rounded-md"
+                    : current == "/about"
+                    ? "text-black text-sm py-2.5 px-4 rounded-md"
                     : "text-sm py-2.5 px-4 rounded-md"
                 }`}
                 href={"/"}
@@ -228,6 +230,8 @@ export const NavbarComp = () => {
                 className={`${
                   current === "/properties"
                     ? "border-white border text-sm py-2.5 px-4 rounded-md"
+                    : current == "/about"
+                    ? "text-black text-sm py-2.5 px-4 rounded-md"
                     : "text-sm py-2.5 px-4 rounded-md"
                 }`}
               >
@@ -241,6 +245,8 @@ export const NavbarComp = () => {
                 className={`${
                   current === "/prime-home-builders"
                     ? "border-white border text-sm py-2.5 px-4 rounded-md"
+                    : current == "/about"
+                    ? "text-black text-sm py-2.5 px-4 rounded-md"
                     : "text-sm py-2.5 px-4 rounded-md capitalize"
                 }`}
               >
@@ -254,6 +260,8 @@ export const NavbarComp = () => {
                 className={`${
                   current === "/services"
                     ? "border-white border text-sm py-2.5 px-4 rounded-md"
+                    : current == "/about"
+                    ? "text-black text-sm py-2.5 px-4 rounded-md"
                     : "text-sm py-2.5 px-4 rounded-md"
                 }`}
               >

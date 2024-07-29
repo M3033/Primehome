@@ -1,5 +1,6 @@
 "use client";
 import {
+  Cards,
   EstateJourney,
   ExploreComp,
   FeaturedPropertiesHeading,
@@ -35,26 +36,26 @@ const listItems = [
   },
 ];
 
-const data = [
-  {
-    id: 1,
-    title: "Seaside Serenity Villa",
-    description:
-      "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... Read More",
-  },
-  {
-    id: 2,
-    title: "Seaside Serenity Villa",
-    description:
-      "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... Read More",
-  },
-  {
-    id: 3,
-    title: "Seaside Serenity Villa",
-    description:
-      "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... Read More",
-  },
-];
+// const data = [
+//   {
+//     id: 1,
+//     title: "Seaside Serenity Villa",
+//     description:
+//       "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... Read More",
+//   },
+//   {
+//     id: 2,
+//     title: "Seaside Serenity Villa",
+//     description:
+//       "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... Read More",
+//   },
+//   {
+//     id: 3,
+//     title: "Seaside Serenity Villa",
+//     description:
+//       "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood... Read More",
+//   },
+// ];
 
 const propertyValue = [
   {
@@ -181,6 +182,103 @@ const contentManagement = [
   },
 ];
 
+const data = [
+  {
+    id: 3,
+    title: "Dalaba",
+    description:
+      "Prime Residence Apartment,Dalaba  Luxury Apartments 3 bedrooms3 bathrooms Fully furnished Free wifi All rooms Air-conditioned 24-hour man security with cctv surveillance 24-hour water and electricity backup",
+    option1: "3-Bedrooms",
+    option2: "3-Bathrooms",
+    option3: "Free wifi",
+    image: "/assets/images/r3.jpeg",
+    price: "$49.99 per night",
+  },
+];
+
+const dalaba = [
+  {
+    id: 3,
+    title: "Dalaba",
+    description:
+      "Prime Residence Apartment,Dalaba  Luxury Apartments 3 bedrooms3 bathrooms Fully furnished Free wifi All rooms Air-conditioned 24-hour man security with cctv surveillance 24-hour water and electricity backup",
+    option1: "3-Bedrooms",
+    option2: "3-Bathrooms",
+    option3: "Free wifi",
+    image: "/assets/images/r3.jpeg",
+    price: "$49.99 per night",
+  },
+];
+
+const sale = [
+  {
+    id: 1,
+    title: "Rustic Retreat Cottage",
+    description:
+      "The Prime Residence Apartment at the Airport Residence is proposed to be sold for $64,999. Spacious luxurious Unfurnished 2 bedroom apartment,, 2 bathrooms, kitchen, dining and living room. Units are surrounded will balconies. ",
+    option1: "2-Bedroom",
+    option2: "2 bathrooms",
+    option3: "open kitchen...",
+    image: "/assets/images/h3.png",
+    price: "$64,999",
+  },
+];
+
+const land = [
+  {
+    id: 1,
+    title: "Location- Sanyang",
+    description:
+      "Sanyang Sanchaba Estate is located within a developing community in the Sanyang District. Its approximately 500 meters from the highway. Its consist of 14 plots. 4 of which are already sold. The plots sizes are irregular. The largest size is around 442sqm at a price of D981,682 and the smallest plot is around 267sqm at a price of D570,797. ",
+    option1: "Electricity",
+    option2: "Water",
+    option3: "Street Light",
+    image: "/assets/images/land.jpeg",
+    price: "Largest - D981,682, Smallest - D570,797",
+  },
+];
+
+const kololiSand = [
+  {
+    id: 1,
+    title: "Kololi sands ",
+    description:
+      "Luxury and modern apartment, one bedroom with large terrace or balcony. With unparalleled views and garden access. Modern-day bathroom and a high-end kitchen, Wi-Fi smart TV and room is fully air conditioning",
+    option1: "1-Bedroom",
+    option2: "garden access",
+    option3: "High-end kitchen",
+    image: "/assets/images/r4.jpeg",
+    price: " £120 per night",
+  },
+];
+
+const waterFont = [
+  {
+    id: 1,
+    title: "BIJILO RELAX WATER FRONT",
+    description:
+      "Luxury and modern apartment, one bedroom with large terrace or balcony. With unparalleled views and garden access. Modern-day bathroom and a high-end kitchen, Wi-Fi smart TV and room is fully air conditioning",
+    option1: "1-Bedroom",
+    option2: "garden access",
+    option3: "High-end kitchen",
+    image: "/assets/images/r4.jpeg",
+    price: " £120 per night",
+  },
+];
+
+const tanjiFont = [
+  {
+    id: 1,
+    title: "Tanji at the Taf Estate",
+    description:
+      "Fully furnished 2-bed home at Tanji,  2 bathroom All rooms Air-conditioned Kitchen Back yard for family functions or grills",
+    option1: "2 bathroom",
+    option2: "Air-conditioned",
+    option3: "Kitchen",
+    image: "/assets/images/r1.jpeg",
+    price: "£32 per night",
+  },
+];
 const rental = [
   {
     id: 3,
@@ -283,7 +381,7 @@ const Services = () => {
           />
         </div>
       </div>
-      <div className="mx-4 xl:mx-20 grid sm:grid-cols-2 xl:grid-cols-3 gap-x-5">
+      {/* <div className="mx-4 xl:mx-20 grid sm:grid-cols-2 xl:grid-cols-3 gap-x-5">
         {rental.map(({ id, image, title, description, price }) => (
           <div
             key={id}
@@ -321,6 +419,31 @@ const Services = () => {
             <div className="px-4 pb-5">{price}</div>
           </div>
         ))}
+      </div> */}
+      <div className="relative w-full overflow-hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+        <Cards
+          propertiesGrid
+          slide={false}
+          kololiSand={true}
+          data={kololiSand}
+        />
+        <Cards
+          slide={false}
+          kololiSand={false}
+          relaxWater={true}
+          propertiesGrid
+          data={waterFont}
+        />
+        <div>
+          <Cards
+            slide={false}
+            kololiSand={false}
+            relaxWater={false}
+            tanji={true}
+            propertiesGrid
+            data={tanjiFont}
+          />
+        </div>
       </div>
       <EstateJourney />
     </>

@@ -193,6 +193,7 @@ interface IData {
     option1?: string;
     option2?: string;
     option3?: string;
+    option4?: string;
     headquarter?: string;
     image?: string;
     price?: string;
@@ -253,6 +254,7 @@ export const Cards: React.FC<IData> = ({
             option1,
             option2,
             option3,
+            option4,
             headquarter,
             image,
             price,
@@ -418,22 +420,28 @@ export const Cards: React.FC<IData> = ({
                 <h5 className="font-medium">{title}</h5>
                 <p className="py-2 text-[13px] font-medium text-gray-500">
                   {description.substring(0, descriptionLength)}
-                  {descriptionLength === 100 ? (
-                    <button
-                      onClick={() => setDescriptionLength(1000)}
-                      className="text-black text-sm border-b border-black"
-                    >
-                      Read More
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => setDescriptionLength(100)}
-                      className="text-black text-sm border-b border-black"
-                    >
-                      Close
-                    </button>
-                  )}
+
+                  {!title.includes("5 Bedroom") ? (
+                    <>
+                      {descriptionLength === 100 ? (
+                        <button
+                          onClick={() => setDescriptionLength(1000)}
+                          className="text-black text-sm border-b border-black"
+                        >
+                          Read More
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => setDescriptionLength(100)}
+                          className="text-black text-sm border-b border-black"
+                        >
+                          Close
+                        </button>
+                      )}
+                    </>
+                  ) : null}
                 </p>
+
                 <div
                   className={`${
                     address
@@ -483,6 +491,22 @@ export const Cards: React.FC<IData> = ({
                     </div>
                     {option3}
                   </p>
+                  {option4 ? (
+                    <p className="border min-w-max  px-2 flex-1 justify-center text-center flex items-center gap-1 border-black rounded-full text-sm py-1">
+                      <div className="relative h-3.5 w-3.5">
+                        <Image
+                          alt={title}
+                          objectFit="cover"
+                          fill
+                          className="absolute"
+                          src={`/assets/images/${
+                            address ? "location.png" : "pi3.png"
+                          }`}
+                        />
+                      </div>
+                      {option4}
+                    </p>
+                  ) : null}
                 </div>
               </div>
 
@@ -490,7 +514,7 @@ export const Cards: React.FC<IData> = ({
                 {!address ? (
                   <div>
                     <p className="pt-6 pb-1 text-sm">Price</p>
-                    <h5 className="font-medium">{price ?? "$550,000"}</h5>
+                    <h5 className="font-medium">{price ?? "TBD"}</h5>
                   </div>
                 ) : null}
                 <Link

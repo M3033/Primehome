@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
 
@@ -18,6 +19,7 @@ const listItems = [
     id: 5,
     title: "Construction",
     imagePath: "/assets/images/e2.png",
+    link: "/prime-home-builders",
   },
   {
     id: 6,
@@ -35,8 +37,9 @@ export const ExploreComp = () => {
           current === "/" ? "lg:grid-cols-4" : "lg:grid-cols-4 "
         }  border-black rounded-md p-2 md:grid-cols-3  items-center justify-between mx-4 xl:mx-20 my-6 gap-5`}
       >
-        {listItems.map(({ id, title, imagePath }) => (
-          <div
+        {listItems.map(({ id, title, imagePath, link }) => (
+          <Link
+            href={link ? link : "/"}
             key={id}
             className={`border hover:scale-105 duration-500 ease-linear cursor-pointer flex-1 border-black py-3 h-[9rem] flex flex-col items-center justify-center relative rounded-md  ${
               current === "/properties" ? "last:hidden" : ""
@@ -60,7 +63,7 @@ export const ExploreComp = () => {
             <h2 className="text-center py-3 px-2 sm:px-0 font-medium text-sm text-gray-800">
               {title}
             </h2>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
