@@ -307,6 +307,7 @@ const Properties = () => {
         <Cards
           noSlideButton={true}
           propertiesGrid
+          dalaba
           slide={
             option === "sale" ||
             text === "sale" ||

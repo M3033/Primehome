@@ -185,6 +185,43 @@ const primeHomeBuilders2 = [
   },
 ];
 
+const Dalaba = [
+  {
+    url: "/assets/images/r3.jpeg",
+  },
+  {
+    url: "/assets/images/d1.jpeg",
+  },
+
+  {
+    url: "/assets/images/d2.jpeg",
+  },
+  {
+    url: "/assets/images/d3.jpeg",
+  },
+  {
+    url: "/assets/images/d4.jpeg",
+  },
+  {
+    url: "/assets/images/d5.jpeg",
+  },
+  {
+    url: "/assets/images/d6.jpeg",
+  },
+  {
+    url: "/assets/images/d7.jpeg",
+  },
+  {
+    url: "/assets/images/d8.jpeg",
+  },
+  {
+    url: "/assets/images/d9.jpeg",
+  },
+  {
+    url: "/assets/images/d10.jpeg",
+  },
+];
+
 interface IData {
   data: {
     id: number;
@@ -211,6 +248,7 @@ interface IData {
   primeHomes?: boolean;
   primeHomes2?: boolean;
   propertiesGrid?: boolean;
+  dalaba?: boolean;
 }
 
 export const Cards: React.FC<IData> = ({
@@ -228,6 +266,7 @@ export const Cards: React.FC<IData> = ({
   primeHomes = false,
   primeHomes2 = false,
   propertiesGrid = false,
+  dalaba = false,
 }) => {
   const [descriptionLength, setDescriptionLength] = useState<number>(100);
   const [name, setName] = useState(
@@ -269,7 +308,8 @@ export const Cards: React.FC<IData> = ({
                 about ||
                 ourWork2 ||
                 primeHomes ||
-                primeHomes2
+                primeHomes2 ||
+                dalaba
                   ? "max-w-[23rem] sm:max-w-[40rem] md:max-w-full"
                   : ""
               }  cursor-pointer duration-500 ease-out hover:shadow-lg hover:border-gray-200 border-black rounded-md p-5`}
@@ -284,6 +324,7 @@ export const Cards: React.FC<IData> = ({
                 !ourWork2 &&
                 !primeHomes &&
                 !primeHomes2 &&
+                !dalaba &&
                 !about ? (
                   <div>
                     <div className="relative h-60 mb-5 w-full">
@@ -405,6 +446,22 @@ export const Cards: React.FC<IData> = ({
                   {!relaxWater && !kololiSand && tanji ? (
                     <Slide>
                       {TanjiImage.map((slideImage, index) => (
+                        <div className="" key={index}>
+                          <div
+                            style={{
+                              ...divStyle,
+                              backgroundImage: `url(${slideImage.url})`,
+                            }}
+                          ></div>
+                        </div>
+                      ))}
+                    </Slide>
+                  ) : null}
+                </div>
+                <div>
+                  {!relaxWater && !kololiSand && !tanji && Dalaba ? (
+                    <Slide>
+                      {Dalaba.map((slideImage, index) => (
                         <div className="" key={index}>
                           <div
                             style={{
