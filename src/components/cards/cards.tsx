@@ -459,7 +459,7 @@ export const Cards: React.FC<IData> = ({
                   ) : null}
                 </div>
                 <div>
-                  {!relaxWater && !kololiSand && !tanji && Dalaba ? (
+                  {!relaxWater && !kololiSand && !tanji && dalaba ? (
                     <Slide>
                       {Dalaba.map((slideImage, index) => (
                         <div className="" key={index}>

@@ -144,6 +144,7 @@ const AboutUs = () => {
             kololiSand={false}
             relaxWater={false}
             data={ourWork}
+            dalaba={false}
           />
         </div>
         <Cards
@@ -151,6 +152,7 @@ const AboutUs = () => {
           kololiSand={false}
           relaxWater={false}
           ourWork2={true}
+            dalaba={false}
           data={ourWork}
         />
       </div>
